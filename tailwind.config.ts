@@ -26,9 +26,9 @@ const config: Config = {
         "prism-dark": "linear-gradient(135deg, #1d1150 0%, #3d22a6 45%, #8a1fa6 80%, #b4235e 100%)",
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        display: ["var(--font-syne)", "var(--font-inter)", "system-ui", "sans-serif"],
-        hand: ["var(--font-caveat)", "cursive"],
+        sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
       },
     },
   },

@@ -50,7 +50,8 @@ body {
 }
 
 .display {
-  font-family: var(--font-syne), var(--font-inter), system-ui, sans-serif;
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+  font-optical-sizing: auto;
   letter-spacing: -0.025em;
 }
 

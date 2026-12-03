@@ -1,6 +1,6 @@
 /** Central place for runtime configuration and feature flags. */
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://deepchq.app").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.deepchq.com").replace(/\/$/, "");
 
 export const isProd = process.env.NODE_ENV === "production";
 

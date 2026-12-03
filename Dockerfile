@@ -11,7 +11,7 @@ FROM base AS builder
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 # Public values are inlined into statically generated pages (sitemap, canonical URLs, schema).
-ARG NEXT_PUBLIC_SITE_URL=https://deepchq.app
+ARG NEXT_PUBLIC_SITE_URL=https://www.deepchq.com
 ARG NEXT_PUBLIC_SAME_AS=""
 ARG NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=""
 ARG NEXT_PUBLIC_BING_SITE_VERIFICATION=""

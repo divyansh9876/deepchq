@@ -21,7 +21,7 @@ services:
       - key: DATABASE_URL
         value: file:/app/data/deepchq.json
       - key: NEXT_PUBLIC_SITE_URL
-        value: https://deepchq.app
+        value: https://www.deepchq.com
       - key: SESSION_SECRET
         generateValue: true
       - key: CRON_SECRET
