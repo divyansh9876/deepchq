@@ -75,6 +75,13 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
           </div>
           {reg && <span className="mt-1 block text-xs font-normal text-slate-400">At least 8 characters</span>}
         </label>
+        {!reg && (
+          <p className="-mt-1 text-right text-sm">
+            <Link href="/forgot-password" className="font-medium text-brand-700 hover:underline">
+              Forgot password?
+            </Link>
+          </p>
+        )}
         {error && <p className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">{error}</p>}
         <button type="submit" disabled={busy} className="btn-primary w-full py-3">
           {busy ? "Please wait…" : reg ? "Create account" : "Log in"}
