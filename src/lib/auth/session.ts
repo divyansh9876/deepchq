@@ -2,7 +2,8 @@ import crypto from "crypto";
 import { cookies } from "next/headers";
 import type { NextResponse } from "next/server";
 import { db } from "@/lib/db/client";
-import { isProd, sessionSecret } from "@/lib/env";
+import { isProd } from "@/lib/env";
+import { sessionSecret } from "@/lib/auth/secret";
 
 export const SESSION_COOKIE = "dq_session";
 const MAX_AGE = 60 * 60 * 24 * 30;
