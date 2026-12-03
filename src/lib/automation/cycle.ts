@@ -99,7 +99,7 @@ async function handleTrials(user: User) {
       subject: "Your Deepchq trial has ended",
       html: layout(
         "Your trial ended — your data is safe",
-        `<p style="color:#475569">You're now on the free plan (1 brand, 5 prompts, 3 engines). Upgrade any time to keep weekly scans across all six engines.</p>${button(`${SITE_URL}/settings`, "Choose a plan")}`,
+        `<p style="color:#475569">You're now on the free plan (1 brand, 10 prompts, 3 engines). Upgrade any time to keep weekly scans across all six engines.</p>${button(`${SITE_URL}/settings`, "Choose a plan")}`,
       ),
     });
   } else if (left < 3 * DAY && left > 2 * DAY) {

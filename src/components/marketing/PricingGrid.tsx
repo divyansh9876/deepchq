@@ -3,9 +3,10 @@
 import { useState } from "react";
 import Link from "next/link";
 import { PLANS } from "@/lib/marketing";
+import { ANNUAL_SAVING_PCT, PLAN_PRICES, TRIAL_DAYS, formatUsd } from "@/lib/plans";
 
 const extras = [
-  { t: "Annual billing", d: "Save two months on Growth and Agency when you pay yearly.", wash: "bg-amber-50 border-amber-100" },
+  { t: "Annual billing", d: "Save about 20% on Growth and Agency when you pay yearly.", wash: "bg-amber-50 border-amber-100" },
   { t: "Switch anytime", d: "Upgrade, downgrade, or cancel from the workspace. No lock-in.", wash: "bg-sky-50 border-sky-100" },
   { t: "Human support", d: "Growth gets email support. Agency gets a named onboarding lead.", wash: "bg-fuchsia-50 border-fuchsia-100" },
 ];
@@ -41,7 +42,7 @@ export function PricingGrid() {
             onClick={() => setAnnual(true)}
             className={`rounded-full px-4 py-1.5 text-sm font-semibold ${annual ? "bg-fuchsia-600 text-white" : "text-slate-600"}`}
           >
-            Annual · 2 months free
+            Annual · save {ANNUAL_SAVING_PCT}%
           </button>
         </div>
       </div>
@@ -49,7 +50,7 @@ export function PricingGrid() {
       <div className="mt-10 grid gap-6 md:grid-cols-3">
         {PLANS.map((p) => {
           const paid = p.id !== "free";
-          const price = !paid ? p.price : annual ? (p.id === "growth" ? "$65" : "$207") : p.price;
+          const price = !paid ? p.price : annual ? formatUsd(PLAN_PRICES[p.id].annualPerMonth) : p.price;
           const period = !paid ? p.period : annual ? "/ month, billed yearly" : p.period;
           return (
             <div key={p.id} className={`spotlight flex flex-col rounded-2xl border p-6 shadow-sm transition hover:-translate-y-1 ${PLAN_WRAP[p.id]}`}>
@@ -63,6 +64,15 @@ export function PricingGrid() {
                 {price}
                 <span className="text-base font-normal text-slate-500">{period}</span>
               </p>
+              {paid && (
+                <p className="mt-1 text-xs font-medium text-slate-500">
+                  {annual
+                    ? `${formatUsd(PLAN_PRICES[p.id].annualPerMonth * 12)} billed once a year`
+                    : p.id === "growth"
+                      ? "Less than $1 a day · cancel anytime"
+                      : "Cancel anytime"}
+                </p>
+              )}
               <p className="mt-3 text-sm text-slate-600">{p.blurb}</p>
               <ul className="mt-6 flex-1 space-y-2.5 text-sm text-slate-700">
                 {p.features.map((f) => (
@@ -97,6 +107,14 @@ export function PricingGrid() {
           </div>
         ))}
       </div>
+      <ul className="mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-slate-600">
+        {[`${TRIAL_DAYS}-day free trial on Growth`, "No credit card to start", "Cancel in one click", "Free plan stays free"].map((t) => (
+          <li key={t} className="flex items-center gap-1.5">
+            <span className="text-brand-600">✓</span>
+            {t}
+          </li>
+        ))}
+      </ul>
     </>
   );
 }
