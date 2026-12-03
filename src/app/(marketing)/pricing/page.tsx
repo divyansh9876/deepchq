@@ -9,7 +9,7 @@ import { PLAN_PRICES } from "@/lib/plans";
 
 export const metadata: Metadata = pageMetadata({
   title: "Pricing",
-  description: "Deepchq is free for one brand. Growth ($79/mo) adds all six AI engines, weekly automated scans and CSV export; Agency ($249/mo) adds daily scans and unlimited brands.",
+  description: "Deepchq is free for one brand. Growth is $19/month for all six AI engines, 3 brands, weekly automated scans and CSV export, with a 14-day free trial and no card. Agency is $99/month for 15 brands and scans every 3 days.",
   path: "/pricing",
 });
 
@@ -20,7 +20,7 @@ const pricingFaqs = [
   },
   {
     q: "Do unused scans roll over?",
-    a: "No. Scan cadence is included in the plan (monthly, weekly, or daily). Unused capacity does not accrue.",
+    a: "No. Scan cadence is included in the plan (monthly on Starter, weekly on Growth, every 3 days on Agency). Unused capacity does not accrue.",
   },
   {
     q: "How do I pay?",

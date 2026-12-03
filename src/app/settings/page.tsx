@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { useMe } from "@/components/app/AppShell";
 import { useApi, useToast } from "@/components/app/ui";
 import { PLANS } from "@/lib/marketing";
-import { PLAN_PRICES, formatUsd } from "@/lib/plans";
+import { ANNUAL_SAVING_PCT, PLAN_PRICES, formatUsd } from "@/lib/plans";
 
 type RzpOptions = Record<string, unknown> & { handler: (r: Record<string, string>) => void };
 declare global {
@@ -142,7 +142,7 @@ function Settings() {
           <h2 className="text-xl font-bold text-slate-900">Plans</h2>
           <div className="inline-flex rounded-full bg-white p-1 ring-1 ring-slate-200">
             <button type="button" onClick={() => setAnnual(false)} className={`rounded-full px-4 py-1.5 text-sm font-semibold ${!annual ? "bg-brand-600 text-white" : "text-slate-600"}`}>Monthly</button>
-            <button type="button" onClick={() => setAnnual(true)} className={`rounded-full px-4 py-1.5 text-sm font-semibold ${annual ? "bg-fuchsia-600 text-white" : "text-slate-600"}`}>Annual · save ~18%</button>
+            <button type="button" onClick={() => setAnnual(true)} className={`rounded-full px-4 py-1.5 text-sm font-semibold ${annual ? "bg-fuchsia-600 text-white" : "text-slate-600"}`}>Annual · save {ANNUAL_SAVING_PCT}%</button>
           </div>
         </div>
         <div className="mt-6 grid gap-5 md:grid-cols-3">

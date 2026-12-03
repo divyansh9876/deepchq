@@ -1,3 +1,4 @@
+import { PLAN_PRICES, TRIAL_DAYS, formatUsd } from "@/lib/plans";
 export const NAV_LINKS = [
   { href: "/features", label: "Features" },
   { href: "/tools/geo-audit", label: "Free audit" },
@@ -18,8 +19,9 @@ export const PLANS = [
     featured: false,
     features: [
       "1 brand report",
-      "5 tracked prompts",
+      "10 tracked prompts",
       "3 engines (ChatGPT, Perplexity, Google AI)",
+      "Monthly automatic scan",
       "1 GEO audit / month",
       "Basic recommendations",
     ],
@@ -27,15 +29,15 @@ export const PLANS = [
   {
     id: "growth",
     name: "Growth",
-    price: "$79",
+    price: formatUsd(PLAN_PRICES.growth.monthly),
     period: "/ month",
-    blurb: "For marketing teams owning AI search visibility.",
-    cta: "Start 14-day trial",
+    blurb: "Everything a founder or small team needs to win AI answers.",
+    cta: `Start ${TRIAL_DAYS}-day free trial`,
     href: "/register?plan=growth",
     featured: true,
     features: [
-      "5 brand reports",
-      "50 tracked prompts",
+      "3 brand reports",
+      "30 tracked prompts per brand",
       "All 6 AI engines",
       "Weekly automated scans + email digests",
       "Competitor share of voice",
@@ -47,17 +49,17 @@ export const PLANS = [
   {
     id: "agency",
     name: "Agency",
-    price: "$249",
+    price: formatUsd(PLAN_PRICES.agency.monthly),
     period: "/ month",
     blurb: "Run GEO retainers across every client brand.",
     cta: "Start Agency",
     href: "/register?plan=agency",
     featured: false,
     features: [
-      "Up to 100 brands & clients",
-      "1,000 tracked prompts per brand",
+      "15 brands & clients",
+      "40 tracked prompts per brand",
       "All 6 AI engines",
-      "Daily automated scans + email digests",
+      "Automated scans every 3 days + email digests",
       "Unlimited GEO audits",
       "CSV export for client reporting",
       "Priority support & onboarding",
@@ -197,11 +199,11 @@ export const FAQS = [
   },
   {
     q: "Is everything automated?",
-    a: "Yes. When you add a brand we generate starter prompts, audit the site and run the first scan automatically. After that, scans repeat on your plan's schedule (monthly, weekly or daily), recommendations refresh, and a digest lands in your inbox.",
+    a: "Yes. When you add a brand we generate starter prompts, audit the site and run the first scan automatically. After that, scans repeat on your plan's schedule (monthly, weekly or every 3 days), recommendations refresh, and a digest lands in your inbox.",
   },
   {
     q: "Do you offer annual billing?",
-    a: "Yes — about two months free on Growth and Agency when billed annually. Pick annual at checkout.",
+    a: `Yes — Growth drops to ${formatUsd(PLAN_PRICES.growth.annualPerMonth)}/month and Agency to ${formatUsd(PLAN_PRICES.agency.annualPerMonth)}/month when billed annually (about 20% off). Pick annual at checkout.`,
   },
 ] as const;
 
