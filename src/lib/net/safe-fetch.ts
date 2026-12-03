@@ -61,7 +61,7 @@ export type SafeResponse = { status: number; url: string; text: string; headers:
 /** Fetches a public URL, re-validating every redirect hop, with a timeout and body size cap. */
 export async function safeFetchText(
   raw: string,
-  { timeoutMs = 10_000, maxBytes = 2_000_000, maxRedirects = 4, userAgent = "DeepchqBot/1.0 (+https://deepchq.app/bot)" } = {},
+  { timeoutMs = 10_000, maxBytes = 2_000_000, maxRedirects = 4, userAgent = "DeepchqBot/1.0 (+https://www.deepchq.com/bot)" } = {},
 ): Promise<SafeResponse> {
   let current = raw;
   for (let hop = 0; hop <= maxRedirects; hop++) {

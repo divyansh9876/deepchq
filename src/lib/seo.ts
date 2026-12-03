@@ -5,6 +5,9 @@ import { SITE_URL } from "@/lib/env";
 export const ORG_ID = `${SITE_URL}/#organization`;
 export const SITE_ID = `${SITE_URL}/#website`;
 
+/** Site-wide social card rendered by src/app/opengraph-image.tsx. */
+export const DEFAULT_OG_IMAGE = "/opengraph-image";
+
 export function absolute(path = "/") {
   return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 }
@@ -18,6 +21,7 @@ export function pageMetadata({
   modifiedAt,
   keywords,
   noindex,
+  image = DEFAULT_OG_IMAGE,
 }: {
   title: string;
   description: string;
@@ -27,7 +31,10 @@ export function pageMetadata({
   modifiedAt?: string;
   keywords?: string[];
   noindex?: boolean;
+  /** Social preview image. Routes with their own opengraph-image file override this automatically. */
+  image?: string;
 }): Metadata {
+  const images = [{ url: image, width: 1200, height: 630, alt: title }];
   return {
     // Titles that already carry the brand skip the "| Deepchq" template suffix.
     title: title.includes(BRAND_NAME) ? { absolute: title } : title,
@@ -40,9 +47,10 @@ export function pageMetadata({
       url: path,
       siteName: BRAND_NAME,
       type,
+      images,
       ...(type === "article" ? { publishedTime: publishedAt, modifiedTime: modifiedAt } : {}),
     },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
     robots: noindex ? { index: false, follow: true } : undefined,
   };
 }
