@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import { useRouter } from "next/navigation";
+import { track } from "@/lib/track";
 
 export function DomainAuditForm({ dark = false, autoFocus = false, initial = "" }: { dark?: boolean; autoFocus?: boolean; initial?: string }) {
   const router = useRouter();
@@ -23,6 +24,7 @@ export function DomainAuditForm({ dark = false, autoFocus = false, initial = "" 
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "Audit failed");
+      track("audit");
       router.push(`/report/${data.id}`);
     } catch (err) {
       setError((err as Error).message);

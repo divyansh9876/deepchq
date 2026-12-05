@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { track } from "@/lib/track";
 
 export function ContactForm() {
   const params = useSearchParams();
@@ -33,6 +34,7 @@ export function ContactForm() {
       setError(d.error ?? "Could not send your message. Please try again.");
       return;
     }
+    track("contact");
     setSent(true);
   }
 

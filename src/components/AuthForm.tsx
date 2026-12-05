@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { TRIAL_DAYS } from "@/lib/plans";
+import { track } from "@/lib/track";
 
 const GOOGLE_ERRORS: Record<string, string> = {
   google_cancelled: "Google sign-in was cancelled. Try again, or use your email.",
@@ -49,6 +50,7 @@ export function AuthForm({ mode, googleEnabled = false }: { mode: "login" | "reg
       setBusy(false);
       return;
     }
+    if (mode === "register") track("signup", { method: "email" });
     const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : null;
     router.push(mode === "register" && plan === "agency" ? "/settings?upgrade=agency" : (safeNext ?? "/dashboard"));
     router.refresh();
