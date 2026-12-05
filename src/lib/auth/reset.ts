@@ -12,8 +12,8 @@ function sign(userId: string, exp: string, passwordHash: string) {
   return crypto.createHmac("sha256", sessionSecret()).update(`reset.${userId}.${exp}.${passwordHash}`).digest("base64url");
 }
 
-export function createResetToken(userId: string, passwordHash: string) {
-  const exp = String(Math.floor(Date.now() / 1000) + TTL_SECONDS);
+export function createResetToken(userId: string, passwordHash: string, ttlSeconds = TTL_SECONDS) {
+  const exp = String(Math.floor(Date.now() / 1000) + ttlSeconds);
   return `${userId}.${exp}.${sign(userId, exp, passwordHash)}`;
 }
 

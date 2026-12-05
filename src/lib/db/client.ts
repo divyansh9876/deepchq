@@ -188,6 +188,18 @@ export const db = {
         if (i >= 0) d.users[i] = { ...d.users[i], ...patch };
       });
     },
+    /** Deletes the user and everything under their brands. */
+    delete(id: string) {
+      mutate((d) => {
+        const brandIds = new Set(d.brands.filter((b) => b.userId === id).map((b) => b.id));
+        d.users = d.users.filter((u) => u.id !== id);
+        d.brands = d.brands.filter((b) => !brandIds.has(b.id));
+        d.prompts = d.prompts.filter((p) => !brandIds.has(p.brandId));
+        d.scanResults = d.scanResults.filter((s) => !brandIds.has(s.brandId));
+        d.audits = d.audits.filter((a) => !brandIds.has(a.brandId));
+        d.recommendations = d.recommendations.filter((r) => !brandIds.has(r.brandId));
+      });
+    },
   },
   brands: {
     create(row: Brand) {
