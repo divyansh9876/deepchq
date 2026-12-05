@@ -44,15 +44,19 @@ Set `ENABLE_INTERNAL_CRON=true` to run the scheduler in dev.
 4. Billing: in Razorpay create four subscription plans (Growth/Agency × monthly/annual, USD), set their IDs and keys, and add a webhook to `https://YOUR_DOMAIN/api/billing/webhook` for `subscription.*` events with `RAZORPAY_WEBHOOK_SECRET`.
 5. Verify the domain in Google Search Console and Bing Webmaster Tools (`NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, `NEXT_PUBLIC_BING_SITE_VERIFICATION`) and submit `/sitemap.xml`.
 
-### Keep data on Google Sheets (free plan, no disk)
+### Keep data in MongoDB (free plan, no disk)
 
-Render's free plan has no disk, so the JSON file starts empty on every deploy and wake-up. With these two variables set, Deepchq restores from a Google Sheet at boot and saves the whole database to it a few seconds after every change (and on shutdown):
+Render's free plan has no disk, so the JSON file starts empty on every deploy and wake-up. With `MONGODB_URI` set, Deepchq restores everything from MongoDB at boot and saves the records that changed about 1.5 seconds after every change (and on shutdown). Each collection (`users`, `brands`, `prompts`, `scanResults`, `audits`, `recommendations`, `leads`, `publicAudits`) is a MongoDB collection with one document per record, `_id` = the record id.
 
-1. In Google Cloud Console create a project, enable the **Google Sheets API**, create a **service account**, and download a **JSON key**.
-2. Create an empty Google Sheet and **Share** it with the key's `client_email` as **Editor**. Keep the sheet private: it holds password hashes and customer data.
-3. On Render set `GOOGLE_SHEET_ID` (from the sheet URL, between `/d/` and `/edit`) and `GOOGLE_SERVICE_ACCOUNT_JSON` (the key file's contents).
+1. In MongoDB Atlas, create a database user and copy the `mongodb+srv://…` connection string.
+2. **Network Access → Add IP address → Allow access from anywhere** (Render's free plan has no fixed outbound IP).
+3. On Render set `MONGODB_URI` (and optionally `MONGODB_DB`, default `deepchq`).
 
-Each collection gets its own tab (one row per record, with a readable summary column) plus a `_meta` tab with row counts. Treat the sheet as the database: don't edit or reorder rows by hand. If the restore at boot fails, `/api/health` returns 503 and nothing is written to the sheet, so an empty server can never overwrite it. Writes in the last ~3 seconds before a crash (not a normal shutdown) can be lost. This suits early traffic; move to Postgres once the sheet passes a few thousand rows.
+If the restore at boot fails, `/api/health` returns 503 and nothing is written, so an empty server can never overwrite MongoDB. Use a different `MONGODB_DB` for local development.
+
+### Admin panel
+
+`/admin` shows sign-ups, plans, trials and paid subscriptions, brands, scans and free audits over time, plus every user with their usage. Only signed-in users whose email is in `ADMIN_EMAILS` (comma-separated; falls back to `ADMIN_EMAIL`) can open it; everyone else gets a 404.
 
 Keep **one instance**: the JSON database and the in-process scheduler assume a single server. An external scheduler can call `POST /api/cron/run` with `Authorization: Bearer $CRON_SECRET` instead (set `ENABLE_INTERNAL_CRON=false`).
 

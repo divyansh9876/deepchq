@@ -6,6 +6,7 @@ import { isLiveEngine } from "@/lib/geo/engines";
 import { AI_ENGINES } from "@/lib/brand";
 import { effectivePlan, limitsFor } from "@/lib/plans";
 import { route } from "@/lib/http";
+import { isAdmin } from "@/lib/auth/admin";
 
 export const GET = route(async () => {
   const user = await requireUser();
@@ -24,6 +25,7 @@ export const GET = route(async () => {
     limits: limitsFor(user),
     usage: { brands: db.brands.list(user.id).length },
     billingEnabled: flags.billing(),
+    isAdmin: isAdmin(user.email),
     liveEngines: AI_ENGINES.filter((e) => isLiveEngine(e.id)).map((e) => e.id),
   });
 });

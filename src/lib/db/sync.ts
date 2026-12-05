@@ -1,18 +1,18 @@
-import { store } from "@/lib/db/client";
-import { loadFromSheet, saveToSheet, sheetsConfig } from "@/lib/db/sheets";
+import { COLLECTIONS, store } from "@/lib/db/client";
+import { closeMongo, fingerprint, loadFromMongo, mongoConfig, saveToMongo, type Saved } from "@/lib/db/mongo";
 
 /**
- * Keeps the local JSON file and the Google Sheet in step:
- *  - at boot, an empty server restores from the sheet (Render's free plan starts every deploy empty);
- *  - after writes, the whole database is saved to the sheet (debounced, one save at a time);
+ * Keeps the local JSON file and MongoDB in step:
+ *  - at boot, an empty server restores from MongoDB (Render's free plan starts every deploy empty);
+ *  - after writes, the records that changed are saved (debounced, one save at a time);
  *  - on shutdown, any pending save is flushed.
- * If the boot restore fails, saving stays off so an empty server can never overwrite the sheet.
+ * If the boot restore fails, saving stays off so an empty server can never overwrite MongoDB.
  */
 
-const DEBOUNCE_MS = 3_000;
-const MAX_WAIT_MS = 20_000;
+const DEBOUNCE_MS = 1_500;
+const MAX_WAIT_MS = 10_000;
 
-type Status = { mode: "local" | "sheets"; ready: boolean; error?: string; lastSavedAt?: string; lastRestoredAt?: string };
+type Status = { mode: "local" | "mongodb"; ready: boolean; error?: string; lastSavedAt?: string; lastRestoredAt?: string };
 type State = {
   status: Status;
   started: boolean;
@@ -21,6 +21,7 @@ type State = {
   firstDirtyAt: number;
   dirty: boolean;
   saving: Promise<void> | null;
+  saved: Saved;
 };
 // Process-wide: Next loads this module separately for instrumentation and for route handlers.
 const g = globalThis as unknown as { __deepchqSync?: State };
@@ -32,6 +33,7 @@ const state = (g.__deepchqSync ??= {
   firstDirtyAt: 0,
   dirty: false,
   saving: null,
+  saved: new Map(),
 });
 
 export function storageStatus(): Status {
@@ -39,7 +41,7 @@ export function storageStatus(): Status {
 }
 
 function schedule() {
-  if (!state.status.ready || state.status.mode !== "sheets") return;
+  if (!state.status.ready || state.status.mode !== "mongodb") return;
   state.dirty = true;
   state.firstDirtyAt ||= Date.now();
   if (state.timer) clearTimeout(state.timer);
@@ -52,18 +54,20 @@ export async function flush(): Promise<void> {
   if (state.timer) clearTimeout(state.timer);
   state.timer = null;
   while (state.saving) await state.saving;
-  if (!state.dirty || state.status.mode !== "sheets" || !state.status.ready) return;
+  if (!state.dirty || state.status.mode !== "mongodb" || !state.status.ready) return;
   state.dirty = false;
   state.firstDirtyAt = 0;
   state.saving = (async () => {
     try {
-      state.status.lastSavedAt = await saveToSheet(store.snapshot());
+      const res = await saveToMongo(store.snapshot(), state.saved);
+      state.saved = res.saved;
+      state.status.lastSavedAt = new Date().toISOString();
       delete state.status.error;
     } catch (e) {
       state.status.error = (e as Error).message;
-      console.error("[sheets] save failed, retrying in 30s:", (e as Error).message);
+      console.error("[mongodb] save failed, retrying in 15s:", (e as Error).message);
       state.dirty = true;
-      state.timer = setTimeout(() => void flush(), 30_000);
+      state.timer = setTimeout(() => void flush(), 15_000);
     } finally {
       state.saving = null;
     }
@@ -76,45 +80,47 @@ export async function initStorage() {
   state.started = true;
   let cfg;
   try {
-    cfg = sheetsConfig();
+    cfg = mongoConfig();
   } catch (e) {
-    state.status = { mode: "sheets", ready: false, error: (e as Error).message };
-    console.error("[sheets]", (e as Error).message);
+    state.status = { mode: "mongodb", ready: false, error: (e as Error).message };
+    console.error("[mongodb]", (e as Error).message);
     return;
   }
   if (!cfg) {
-    console.info("[storage] local JSON file only (set GOOGLE_SHEET_ID and GOOGLE_SERVICE_ACCOUNT_JSON to back up to Google Sheets)");
+    console.info("[storage] local JSON file only (set MONGODB_URI to keep data in MongoDB)");
     return;
   }
-  state.status = { mode: "sheets", ready: false };
+  state.status = { mode: "mongodb", ready: false };
   store.onWrite(schedule);
 
   for (let attempt = 1; attempt <= 5; attempt++) {
     try {
       if (store.isEmpty()) {
-        const snap = await loadFromSheet();
+        const snap = await loadFromMongo(COLLECTIONS);
         if (snap) {
           store.replace(snap);
-          state.status.lastRestoredAt = snap.savedAt;
+          state.saved = fingerprint(store.snapshot());
+          state.status.lastRestoredAt = new Date().toISOString();
           const n = Object.values(snap.collections).reduce((a, r) => a + r.length, 0);
-          console.info(`[sheets] restored ${n} records saved at ${snap.savedAt}`);
-        } else console.info("[sheets] sheet is empty, starting fresh");
+          console.info(`[mongodb] restored ${n} records from database "${cfg.dbName}"`);
+        } else console.info(`[mongodb] database "${cfg.dbName}" is empty, starting fresh`);
         state.status.ready = true;
       } else {
         // This server already has data (e.g. a persistent disk): it is the source of truth.
         state.status.ready = true;
         state.dirty = true;
         await flush();
+        console.info(`[mongodb] uploaded existing local data to "${cfg.dbName}"`);
       }
       delete state.status.error;
       return;
     } catch (e) {
       state.status.error = (e as Error).message;
-      console.error(`[sheets] restore attempt ${attempt} failed:`, (e as Error).message);
+      console.error(`[mongodb] restore attempt ${attempt} failed:`, (e as Error).message);
       await new Promise((r) => setTimeout(r, attempt * 2_000));
     }
   }
-  console.error("[sheets] could not restore; saving to the sheet is OFF until the next restart");
+  console.error("[mongodb] could not restore; saving to MongoDB is OFF until the next restart");
 }
 
 export function flushOnShutdown() {
@@ -122,7 +128,9 @@ export function flushOnShutdown() {
   state.hooked = true;
   const stop = (signal: string) => {
     console.info(`[storage] ${signal}: saving before exit`);
-    Promise.race([flush(), new Promise((r) => setTimeout(r, 15_000))]).finally(() => process.exit(0));
+    Promise.race([flush(), new Promise((r) => setTimeout(r, 15_000))])
+      .then(() => closeMongo())
+      .finally(() => process.exit(0));
   };
   process.once("SIGTERM", () => stop("SIGTERM"));
   process.once("SIGINT", () => stop("SIGINT"));

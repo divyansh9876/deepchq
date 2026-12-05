@@ -29,7 +29,7 @@ type DbShape = {
   meta: { lastCronAt?: string | null };
 };
 
-const COLLECTIONS = [
+export const COLLECTIONS = [
   "users",
   "brands",
   "prompts",
@@ -113,7 +113,7 @@ function writeDb(data: DbShape, notify = true) {
 const gl = globalThis as unknown as { __deepchqWriteListeners?: Set<() => void> };
 const writeListeners = (gl.__deepchqWriteListeners ??= new Set<() => void>());
 
-/** Storage plumbing for the Google Sheets backup (src/lib/db/sync.ts). */
+/** Storage plumbing for the MongoDB copy (src/lib/db/sync.ts). */
 export const store = {
   onWrite(fn: () => void) {
     writeListeners.add(fn);
@@ -126,7 +126,7 @@ export const store = {
     const d = readDb();
     return COLLECTIONS.every((k) => d[k].length === 0);
   },
-  /** Replaces the local file with a restored copy, without echoing it back to the sheet. */
+  /** Replaces the local file with a restored copy, without echoing it back to MongoDB. */
   replace(snap: { collections: Record<string, unknown[]>; meta: Record<string, unknown> }) {
     const data = emptyDb();
     for (const key of COLLECTIONS) (data[key] as unknown[]) = (snap.collections[key] ?? []).map((r) => reviveDates(r));
@@ -148,6 +148,10 @@ export const db = {
   health() {
     readDb();
     return true;
+  },
+  /** Read-only view of everything, for the admin panel. Do not mutate. */
+  all(): Readonly<DbShape> {
+    return readDb();
   },
   meta: {
     get() {
