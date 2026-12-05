@@ -3,12 +3,13 @@ import { db } from "@/lib/db/client";
 import { button, layout, notifyAdmin, sendEmail } from "@/lib/email";
 import { SITE_URL } from "@/lib/env";
 import { HttpError } from "@/lib/http";
+import { PLAN_PRICES } from "@/lib/plans";
 import type { PlanId } from "@/lib/types";
 
 export type Interval = "monthly" | "annual";
 type PaidPlan = Exclude<PlanId, "free">;
 
-const API = "https://api.razorpay.com/v1";
+const API = process.env.RAZORPAY_API_BASE?.trim() || "https://api.razorpay.com/v1";
 
 function auth() {
   const id = process.env.RAZORPAY_KEY_ID?.trim();
@@ -19,6 +20,53 @@ function auth() {
 
 export function razorpayPlanId(plan: PaidPlan, interval: Interval) {
   return process.env[`RAZORPAY_PLAN_${plan.toUpperCase()}_${interval.toUpperCase()}`]?.trim() || null;
+}
+
+/** Currency for subscription plans. USD needs international payments switched on in Razorpay. */
+export const billingCurrency = () => (process.env.RAZORPAY_CURRENCY?.trim() || "USD").toUpperCase();
+
+/** "test" or "live", from the public key id. */
+export function razorpayMode(): "test" | "live" | null {
+  const id = process.env.RAZORPAY_KEY_ID?.trim();
+  return !id ? null : id.startsWith("rzp_live_") ? "live" : "test";
+}
+
+const creating = new Map<string, Promise<string>>();
+
+/**
+ * The Razorpay plan to subscribe to: an explicit RAZORPAY_PLAN_* id if set, otherwise one this app
+ * created earlier, otherwise a new one created now from PLAN_PRICES. A price change makes a new plan,
+ * so existing subscribers keep the price they signed up at.
+ */
+export async function ensurePlanId(plan: PaidPlan, interval: Interval): Promise<string> {
+  const fromEnv = razorpayPlanId(plan, interval);
+  if (fromEnv) return fromEnv;
+  const currency = billingCurrency();
+  const amount = interval === "annual" ? PLAN_PRICES[plan].annualPerMonth * 12 : PLAN_PRICES[plan].monthly;
+  const key = `${plan}_${interval}_${currency}_${amount}`;
+  const known = db.meta.get().razorpayPlans?.[key];
+  if (known) return known;
+
+  let p = creating.get(key);
+  if (!p) {
+    p = (async () => {
+      const label = plan === "agency" ? "Agency" : "Growth";
+      const created = await rzp<{ id: string }>("/plans", {
+        method: "POST",
+        body: JSON.stringify({
+          period: interval === "annual" ? "yearly" : "monthly",
+          interval: 1,
+          item: { name: `Deepchq ${label} (${interval})`, amount, currency, description: `Deepchq ${label} plan, billed ${interval === "annual" ? "yearly" : "monthly"}` },
+          notes: { app: "deepchq", plan, interval },
+        }),
+      });
+      db.meta.set({ razorpayPlans: { ...(db.meta.get().razorpayPlans ?? {}), [key]: created.id } });
+      console.info(`[razorpay] created plan ${created.id} for ${key}`);
+      return created.id;
+    })().finally(() => creating.delete(key));
+    creating.set(key, p);
+  }
+  return p;
 }
 
 async function rzp<T>(path: string, init: RequestInit = {}): Promise<T> {
@@ -43,8 +91,7 @@ type Subscription = {
 };
 
 export async function createSubscription(userId: string, email: string, plan: PaidPlan, interval: Interval) {
-  const planId = razorpayPlanId(plan, interval);
-  if (!planId) throw new HttpError(503, `The ${plan} ${interval} plan isn't set up for online checkout yet.`);
+  const planId = await ensurePlanId(plan, interval);
   const sub = await rzp<Subscription>("/subscriptions", {
     method: "POST",
     body: JSON.stringify({
