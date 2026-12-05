@@ -70,7 +70,7 @@ export const PLANS = [
 export const FEATURES = [
   {
     title: "Prompt tracking",
-    desc: "Define the questions buyers ask AI engines. Track whether your brand is mentioned, cited, or ignored — daily.",
+    desc: "Define the questions buyers ask AI engines. Track whether your brand is mentioned, cited or ignored, every day.",
     active: "bg-brand-600 text-white shadow-md shadow-brand-200",
     idle: "hover:bg-brand-50",
     kicker: "text-brand-700",
@@ -106,7 +106,7 @@ export const FEATURES = [
   },
   {
     title: "Recommendations",
-    desc: "Get ranked on-page and off-page actions that close visibility gaps — not a generic SEO checklist.",
+    desc: "Get ranked on-page and off-page actions that close visibility gaps, not a generic SEO checklist.",
     active: "bg-rose-500 text-white shadow-md shadow-rose-200",
     idle: "hover:bg-rose-50",
     kicker: "text-rose-700",
@@ -179,7 +179,7 @@ export const STAT_TONES = [
 export const FAQS = [
   {
     q: "What is GEO?",
-    a: "Generative Engine Optimization is the practice of earning mentions and citations inside AI answers — ChatGPT, Perplexity, Google AI Overviews, and similar products. Deepchq measures that visibility and tells you how to improve it.",
+    a: "Generative Engine Optimization is the practice of earning mentions and citations inside AI answers from ChatGPT, Perplexity, Google AI Overviews and similar products. Deepchq measures that visibility and tells you how to improve it.",
   },
   {
     q: "Is this the same as SEO?",
@@ -203,7 +203,7 @@ export const FAQS = [
   },
   {
     q: "Do you offer annual billing?",
-    a: `Yes — Growth drops to ${formatUsd(PLAN_PRICES.growth.annualPerMonth)}/month and Agency to ${formatUsd(PLAN_PRICES.agency.annualPerMonth)}/month when billed annually (about 20% off). Pick annual at checkout.`,
+    a: `Yes. Growth drops to ${formatUsd(PLAN_PRICES.growth.annualPerMonth)}/month and Agency to ${formatUsd(PLAN_PRICES.agency.annualPerMonth)}/month when billed annually (about 20% off). Pick annual at checkout.`,
   },
 ] as const;
 

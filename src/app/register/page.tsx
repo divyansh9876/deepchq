@@ -4,7 +4,7 @@ import { AuthForm } from "@/components/AuthForm";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Start free — Create your account",
+  title: "Start free: create your account",
   description: "Create a free Deepchq account and track whether ChatGPT, Perplexity and Google AI recommend your brand.",
   path: "/register",
   noindex: false,

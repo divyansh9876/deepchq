@@ -43,8 +43,8 @@ export default async function AdminPage() {
           {storage.mode === "mongodb"
             ? storage.ready
               ? `● Saved to MongoDB${storage.lastSavedAt ? ` · last save ${when(storage.lastSavedAt)}` : ""}`
-              : "▲ MongoDB not connected — changes are NOT being saved"
-            : "▲ Local file only — data is lost on redeploy"}
+              : "▲ MongoDB not connected. Changes are NOT being saved"
+            : "▲ Local file only. Data is lost on redeploy"}
         </p>
       </div>
 

@@ -91,11 +91,14 @@ export default async function GuidePage({ params }: Props) {
                 {s.list && (
                   <ul className="mt-4 space-y-2.5">
                     {s.list.map((li) => {
-                      const [head, ...rest] = li.split(" — ");
+                      // "Term: explanation" items get a bold term. Only short leads count, so ordinary sentences with a colon stay plain.
+                      const cut = li.indexOf(": ");
+                      const head = cut > 0 && cut <= 40 && !li.slice(0, cut).includes(".") ? li.slice(0, cut) : "";
+                      const rest = head ? li.slice(cut + 2) : "";
                       return (
                         <li key={li.slice(0, 40)} className="flex gap-3 leading-relaxed text-slate-700">
                           <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-fuchsia-500" />
-                          <span>{rest.length ? (<><strong className="font-semibold text-slate-900">{head}</strong> — {rest.join(" — ")}</>) : li}</span>
+                          <span>{head ? (<><strong className="font-semibold text-slate-900">{head}:</strong> {rest}</>) : li}</span>
                         </li>
                       );
                     })}

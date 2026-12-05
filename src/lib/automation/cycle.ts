@@ -78,7 +78,7 @@ ${top ? `<tr><td colspan="2" style="padding:4px 0 14px;color:#475569;font-size:1
   if (!rows) return;
   await sendEmail({
     to: user.email,
-    subject: `Your AI search visibility report — ${new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" })}`,
+    subject: `Your AI search visibility report, ${new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" })}`,
     html: layout(
       "Your latest AI visibility scan",
       `<p style="color:#475569;margin:0 0 12px">We re-scanned your tracked prompts automatically. Here is where you stand:</p>
@@ -98,7 +98,7 @@ async function handleTrials(user: User) {
       to: user.email,
       subject: "Your Deepchq trial has ended",
       html: layout(
-        "Your trial ended — your data is safe",
+        "Your trial ended, and your data is safe",
         `<p style="color:#475569">You're now on the free plan (1 brand, 10 prompts, 3 engines). Upgrade any time to keep weekly scans across all six engines.</p>${button(`${SITE_URL}/settings`, "Choose a plan")}`,
       ),
     });

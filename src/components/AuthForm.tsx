@@ -42,7 +42,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
       <p className="mt-1 text-sm text-slate-500">
         {reg
           ? plan === "growth"
-            ? `Includes a ${TRIAL_DAYS}-day Growth trial — all 6 engines, no card needed.`
+            ? `Includes a ${TRIAL_DAYS}-day Growth trial with all 6 engines. No card needed.`
             : "Add your brand and we'll run your first AI visibility scan automatically."
           : "Log in to your brand reports."}
       </p>

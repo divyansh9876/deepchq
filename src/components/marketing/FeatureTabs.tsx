@@ -167,7 +167,7 @@ function Visual({ idx, bar }: { idx: number; bar: string }) {
               </label>
             </li>
           ))}
-          <li className="pt-1 text-xs text-slate-400">Tick one — that&apos;s how the action plan works.</li>
+          <li className="pt-1 text-xs text-slate-400">Tick one. That&apos;s how the action plan works.</li>
         </ul>
       );
     default:

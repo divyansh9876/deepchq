@@ -4,6 +4,7 @@ import { FaqList } from "@/components/marketing/FaqList";
 import { EngineMarquee } from "@/components/marketing/EngineMarquee";
 import { EnginePills } from "@/components/marketing/EnginePills";
 import { FeatureTabs } from "@/components/marketing/FeatureTabs";
+import { AnswerStreamScene, CrawlScene, GrowthScene, HeroFloaters, OrbitScene } from "@/components/marketing/Scenes";
 import { AnswerSimulator } from "@/components/marketing/AnswerSimulator";
 import { AutomationSteps } from "@/components/marketing/AutomationSteps";
 import { CountUp, Reveal } from "@/components/marketing/motion";
@@ -16,7 +17,7 @@ import { PLAN_PRICES } from "@/lib/plans";
 import { ORG_ID, absolute, faqLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: `${BRAND_NAME} — Track & Grow Your Brand in ChatGPT, Perplexity and Google AI`,
+  title: `${BRAND_NAME}: Track & Grow Your Brand in ChatGPT, Perplexity and Google AI`,
   description:
     "Deepchq is the AI search visibility platform: see if ChatGPT, Perplexity, Gemini, Claude, Google AI Overviews and Copilot recommend your brand, audit your site for GEO, and get an automated action plan. Free to start.",
   path: "/",
@@ -102,14 +103,14 @@ export default function HomePage() {
               Generative engine optimization
             </p>
             <h1 className="hero-in-2 display mt-4 text-4xl font-semibold text-slate-900 md:text-5xl lg:text-[3.25rem] lg:leading-[1.12]">
-              Find out if AI <span className="text-prism">recommends your brand</span> — then make it happen
+              Find out if AI <span className="text-prism">recommends your brand</span>, then make it happen
             </h1>
             <p className="hero-in-3 mt-5 max-w-lg text-lg text-slate-600">
-              {BRAND_NAME} tracks mentions, citations and competitor share of voice across ChatGPT, Perplexity, Google AI Overviews, Gemini, Claude and Copilot — and runs the
+              {BRAND_NAME} tracks mentions, citations and competitor share of voice across ChatGPT, Perplexity, Google AI Overviews, Gemini, Claude and Copilot, and runs the
               scans, audits and action plans for you, automatically.
             </p>
             <div className="hero-in-4 mt-8">
-              <p className="mb-2 text-sm font-medium text-slate-700">Free instant check — enter your site:</p>
+              <p className="mb-2 text-sm font-medium text-slate-700">Free instant check. Enter your site:</p>
               <DomainAuditForm />
             </div>
             <p className="hero-in-4 mt-4 text-sm text-slate-500">
@@ -121,8 +122,9 @@ export default function HomePage() {
             </p>
             <EnginePills />
           </div>
-          <div className="hero-in-3 min-w-0">
+          <div className="hero-in-3 relative min-w-0">
             <AnswerSimulator />
+            <HeroFloaters />
           </div>
         </div>
       </section>
@@ -142,10 +144,31 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="relative overflow-hidden pb-20">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 md:grid-cols-[1fr_1.1fr]">
+          <Reveal>
+            <p className="text-sm font-semibold uppercase tracking-wide text-fuchsia-700">Always listening</p>
+            <h2 className="display mt-2 text-3xl font-semibold text-slate-900">Six AI engines are talking about your market right now</h2>
+            <p className="mt-4 max-w-lg text-slate-600">
+              Every day, buyers ask ChatGPT, Perplexity, Gemini, Claude, Copilot and Google&apos;s AI Overviews which product to pick. {BRAND_NAME} keeps asking the same
+              questions, reads every answer and tells you when you&apos;re named, cited, or left out for a rival.
+            </p>
+            <ul className="mt-6 space-y-2 text-sm text-slate-700">
+              <li className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-emerald-500" />See which answers cite your site</li>
+              <li className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-brand-500" />Know your position next to competitors</li>
+              <li className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-amber-400" />Catch the prompts you&apos;re losing</li>
+            </ul>
+          </Reveal>
+          <Reveal delay={120}>
+            <OrbitScene />
+          </Reveal>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-6xl px-6 pb-20">
         <Reveal>
           <h2 className="display text-3xl font-semibold text-slate-900">One platform to see if AI recommends you</h2>
-          <p className="mt-3 max-w-2xl text-slate-600">Click a capability. Research prompts, monitor engines, audit pages, and act — in one report.</p>
+          <p className="mt-3 max-w-2xl text-slate-600">Click a capability. Research prompts, monitor engines, audit pages and act, all in one report.</p>
         </Reveal>
         <div className="mt-10">
           <FeatureTabs />
@@ -169,10 +192,13 @@ export default function HomePage() {
           </Reveal>
           <div className="relative mt-10 grid gap-8 md:grid-cols-3">
             {STEPS.map((s, idx) => (
-              <Reveal key={s.n} delay={idx * 100} className={`relative rounded-2xl border p-6 ${s.wash}`}>
+              <Reveal key={s.n} delay={idx * 100} className={`relative flex flex-col rounded-2xl border p-6 ${s.wash}`}>
                 <p className={`font-display text-2xl font-semibold ${s.tone}`}>{s.n}</p>
                 <h3 className="mt-2 text-lg font-semibold text-slate-900">{s.title}</h3>
                 <p className="mt-2 text-sm text-slate-600">{s.desc}</p>
+                <div className="mt-6 flex-1 content-end">
+                  {idx === 0 ? <CrawlScene /> : idx === 1 ? <AnswerStreamScene /> : <GrowthScene />}
+                </div>
               </Reveal>
             ))}
           </div>

@@ -90,7 +90,7 @@ export default async function ReportPage({ params }: Props) {
       <section className="gradient-shift mt-14 rounded-3xl bg-gradient-to-br from-brand-800 via-fuchsia-800 to-slate-900 p-10 text-white">
         <h2 className="font-display text-3xl font-semibold">Readiness is step one. Are you actually being recommended?</h2>
         <p className="mt-3 max-w-2xl text-brand-100">
-          Track whether ChatGPT, Perplexity, Gemini, Claude, Google AI Overviews and Copilot mention {a.domain} for the questions your buyers ask — with weekly automatic scans.
+          Track whether ChatGPT, Perplexity, Gemini, Claude, Google AI Overviews and Copilot mention {a.domain} for the questions your buyers ask, with automatic weekly scans.
         </p>
         <Link href="/register" className="btn-primary mt-6 bg-white text-brand-800 hover:bg-amber-50">Track {a.domain} free</Link>
       </section>

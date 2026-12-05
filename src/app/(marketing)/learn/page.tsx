@@ -34,7 +34,7 @@ export default function LearnIndex() {
       />
       <h1 className="mt-6 font-display text-4xl font-semibold text-slate-900 md:text-5xl">Learn generative engine optimization</h1>
       <p className="mt-4 max-w-2xl text-lg text-slate-600">
-        Straight answers on getting your brand mentioned and cited by ChatGPT, Perplexity, Google AI Overviews, Gemini, Claude and Copilot — and how to measure it.
+        Straight answers on getting your brand mentioned and cited by ChatGPT, Perplexity, Google AI Overviews, Gemini, Claude and Copilot, and how to measure it.
       </p>
       {cats.map((cat) => (
         <section key={cat} className="mt-12">

@@ -3,7 +3,7 @@ import { BRAND_DESCRIPTION, BRAND_NAME } from "@/lib/brand";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${BRAND_NAME} — AI Search Visibility`,
+    name: `${BRAND_NAME}: AI Search Visibility`,
     short_name: BRAND_NAME,
     description: BRAND_DESCRIPTION,
     start_url: "/dashboard",

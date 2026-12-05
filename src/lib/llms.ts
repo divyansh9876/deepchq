@@ -41,6 +41,6 @@ export function llmsFullTxt() {
     const faqs = g.faqs.map((f) => `**${f.q}**\n${f.a}`).join("\n\n");
     return `## ${g.title}\n\nSource: ${absolute(`/learn/${g.slug}`)} · Updated ${g.updated}\n\n${g.answer}\n\n${g.keyTakeaways.map((k) => `- ${k}`).join("\n")}\n\n${body}\n\n### FAQ\n\n${faqs}`;
   });
-  const terms = GLOSSARY.map((t) => `**${t.term}** — ${t.short}`).join("\n\n");
+  const terms = GLOSSARY.map((t) => `**${t.term}**: ${t.short}`).join("\n\n");
   return `${llmsTxt()}\n---\n\n${guides.join("\n\n---\n\n")}\n\n---\n\n## Glossary\n\n${terms}\n`;
 }

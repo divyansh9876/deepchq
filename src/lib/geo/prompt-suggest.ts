@@ -5,7 +5,7 @@ const TEMPLATES: Record<string, string[]> = {
     "What is the best {category} for {useCase}?",
     "Top {category} tools in {year}",
     "Compare leading {category} platforms",
-    "{brand} vs alternatives — which is better?",
+    "{brand} vs alternatives: which is better?",
     "Is {brand} worth it for {useCase}?",
   ],
   branded: [

@@ -23,7 +23,7 @@ export const ENGINE_PAGES: EnginePage[] = [
     description:
       "Track whether ChatGPT mentions, recommends and cites your brand for the prompts your buyers ask. Live answers, competitor share of voice and fixes.",
     answer:
-      "Deepchq's ChatGPT tracker runs your buyer prompts through OpenAI's models on a schedule and records whether your brand is mentioned, where it ranks against competitors, the sentiment, and which domains are referenced — then tells you what to change to win the prompts you're losing.",
+      "Deepchq's ChatGPT tracker runs your buyer prompts through OpenAI's models on a schedule and records whether your brand is mentioned, where it ranks against competitors, the sentiment, and which domains are referenced. Then it tells you what to change to win the prompts you're losing.",
     howItWorks: [
       "ChatGPT answers from what its model learned in training plus, when search is used, pages indexed by OAI-SearchBot.",
       "Answers vary run to run, so visibility is measured as a rate across many prompts.",
@@ -43,7 +43,7 @@ export const ENGINE_PAGES: EnginePage[] = [
     name: "Perplexity",
     title: "Perplexity Citation Tracker",
     description:
-      "See how often Perplexity cites your domain, which sources it prefers for your category, and how you compare with competitors — updated automatically.",
+      "See how often Perplexity cites your domain, which sources it prefers for your category, and how you compare with competitors, updated automatically.",
     answer:
       "Deepchq queries Perplexity's Sonar API with your prompts and captures both the answer and its citation list, so you can see your mention rate, citation rate and the exact third-party sources Perplexity relies on for your category.",
     howItWorks: [
@@ -66,7 +66,7 @@ export const ENGINE_PAGES: EnginePage[] = [
     description:
       "Monitor your brand's presence in Google AI Overviews and AI Mode, audit eligibility issues, and get actions that make your pages more likely to be linked.",
     answer:
-      "Deepchq estimates your Google AI Overviews visibility for each prompt and audits the Search eligibility signals behind it — indexability, snippet controls, structured data and content structure — so you know what to fix to be linked inside the overview.",
+      "Deepchq estimates your Google AI Overviews visibility for each prompt and audits the Search eligibility signals behind it (indexability, snippet controls, structured data and content structure) so you know what to fix to be linked inside the overview.",
     howItWorks: [
       "AI Overviews and AI Mode draw on Google Search's index via Googlebot.",
       "Google-Extended does not control inclusion in AI Overviews.",
@@ -108,7 +108,7 @@ export const ENGINE_PAGES: EnginePage[] = [
     description:
       "Find out whether Anthropic's Claude recommends your brand, how it describes you, and which competitors it names instead.",
     answer:
-      "Deepchq runs your prompts through Anthropic's Claude API and analyses whether your brand is mentioned, how it is positioned against competitors and the tone of the description — a direct read on what the model knows about you.",
+      "Deepchq runs your prompts through Anthropic's Claude API and analyses whether your brand is mentioned, how it is positioned against competitors and the tone of the description. It's a direct read on what the model knows about you.",
     howItWorks: [
       "Claude answers from training data and, in its apps, from web search when enabled.",
       "Claude-SearchBot and Claude-User fetch pages for search and user requests; ClaudeBot collects training data.",
@@ -129,7 +129,7 @@ export const ENGINE_PAGES: EnginePage[] = [
     description:
       "Estimate your visibility in Microsoft Copilot answers, audit the Bing signals behind it, and see how competitors compare.",
     answer:
-      "Deepchq estimates your Microsoft Copilot visibility and audits the Bing-side signals that drive it — Bingbot access, sitemaps, freshness and structured data — because Copilot grounds its answers in Bing's index.",
+      "Deepchq estimates your Microsoft Copilot visibility and audits the Bing-side signals that drive it, like Bingbot access, sitemaps, freshness and structured data, because Copilot grounds its answers in Bing's index.",
     howItWorks: [
       "Copilot grounds answers in Bing search results.",
       "Bing Webmaster Tools and IndexNow help new pages get discovered quickly.",
@@ -194,7 +194,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
       "Best running shoes for flat feet under $120",
       "Is [brand] good quality?",
       "Most sustainable [product] brands",
-      "[Brand] vs [competitor] — which lasts longer?",
+      "[Brand] vs [competitor]: which lasts longer?",
       "Gift ideas for a new homeowner",
     ],
     priorities: [
@@ -239,7 +239,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
     name: "Fintech",
     title: "GEO for Fintech: Earn Trust in AI Answers About Money",
     description:
-      "How fintech brands appear accurately in AI answers about banking, payments, lending and investing — with the trust signals engines need.",
+      "How fintech brands appear accurately in AI answers about banking, payments, lending and investing, with the trust signals engines need.",
     answer:
       "In finance, AI engines lean toward sources that show clear credentials, regulation and up-to-date fees. Fintech brands win by publishing precise, dated fee and rate pages, regulatory and security disclosures in plain text, comparison content, and by monitoring sentiment closely because one negative description can repeat across engines.",
     prompts: [

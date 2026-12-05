@@ -17,11 +17,11 @@ const GOOGLE_SITE_VERIFICATION = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATIO
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: `${BRAND_NAME} — ${BRAND_TAGLINE}`, template: `%s | ${BRAND_NAME}` },
+  title: { default: `${BRAND_NAME}: ${BRAND_TAGLINE}`, template: `%s | ${BRAND_NAME}` },
   description: BRAND_DESCRIPTION,
   applicationName: BRAND_NAME,
   alternates: { canonical: "/" },
-  openGraph: { type: "website", siteName: BRAND_NAME, url: "/", title: `${BRAND_NAME} — ${BRAND_TAGLINE}`, description: BRAND_DESCRIPTION, images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
+  openGraph: { type: "website", siteName: BRAND_NAME, url: "/", title: `${BRAND_NAME}: ${BRAND_TAGLINE}`, description: BRAND_DESCRIPTION, images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
   twitter: { card: "summary_large_image", images: ["/opengraph-image"] },
   robots: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large" },
   verification: {

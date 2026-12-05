@@ -40,7 +40,7 @@ export function EmailReport({ id }: { id: string }) {
     >
       <input className="input flex-1" type="email" required placeholder="you@company.com" value={email} onChange={(e) => setEmail(e.target.value)} />
       <button className="btn-primary" disabled={state === "busy"}>{state === "busy" ? "Saving…" : "Email me this report"}</button>
-      {state === "error" && <p className="text-sm text-red-600">Couldn&apos;t save — try again.</p>}
+      {state === "error" && <p className="text-sm text-red-600">Couldn&apos;t save. Try again.</p>}
     </form>
   );
 }
