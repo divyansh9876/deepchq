@@ -18,6 +18,8 @@ export type User = {
   role?: "admin" | null;
   /** Set when an admin created the account or gave it a plan without payment. */
   addedByAdmin?: boolean;
+  /** Google account id ("sub") once the user has signed in with Google. */
+  googleId?: string | null;
 };
 
 export type PlanId = "free" | "growth" | "agency";

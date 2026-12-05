@@ -10,6 +10,7 @@ export const flags = {
   gemini: () => !!process.env.GEMINI_API_KEY?.trim(),
   anthropic: () => !!process.env.ANTHROPIC_API_KEY?.trim(),
   email: () => !!process.env.RESEND_API_KEY?.trim() && !!process.env.EMAIL_FROM?.trim(),
+  google: () => !!process.env.GOOGLE_CLIENT_ID?.trim() && !!process.env.GOOGLE_CLIENT_SECRET?.trim(),
   // Keys alone are not enough: checkout needs at least one Razorpay plan to subscribe to.
   billing: () =>
     !!process.env.RAZORPAY_KEY_ID?.trim() &&
