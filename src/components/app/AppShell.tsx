@@ -21,6 +21,7 @@ export type Me = {
   usage: { brands: number };
   billingEnabled: boolean;
   liveEngines: string[];
+  isAdmin?: boolean;
 };
 
 const MeCtx = createContext<{ me: Me | null; reload: () => Promise<void> }>({ me: null, reload: async () => {} });
@@ -55,7 +56,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <MeCtx.Provider value={{ me, reload }}>
         <div className="min-h-screen bg-slate-50">
           {me && <TrialBanner me={me} />}
-          <AppNav plan={me?.user.plan} />
+          <AppNav plan={me?.user.plan} isAdmin={me?.isAdmin} />
           {children}
           <CommandPalette />
         </div>

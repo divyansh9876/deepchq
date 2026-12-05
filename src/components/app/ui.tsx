@@ -173,7 +173,7 @@ export function timeAgo(d: string | Date | null | undefined) {
 }
 
 // ---------- App chrome ----------
-export function AppNav({ plan }: { plan?: string }) {
+export function AppNav({ plan, isAdmin }: { plan?: string; isAdmin?: boolean }) {
   const router = useRouter();
   const path = usePathname();
   async function logout() {
@@ -202,6 +202,7 @@ export function AppNav({ plan }: { plan?: string }) {
           </button>
           {link("/dashboard", "Brands")}
           {link("/settings", "Settings")}
+          {isAdmin && link("/admin", "Admin")}
           {plan && (
             <Link href="/settings" className="ml-1 hidden rounded-full bg-fuchsia-50 px-2.5 py-1 text-xs font-semibold capitalize text-fuchsia-700 ring-1 ring-fuchsia-100 sm:inline">
               {plan}

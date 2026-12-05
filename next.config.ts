@@ -11,6 +11,7 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  serverExternalPackages: ["mongodb"],
   poweredByHeader: false,
   compress: true,
   async headers() {
