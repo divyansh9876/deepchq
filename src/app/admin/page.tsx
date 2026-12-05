@@ -7,6 +7,7 @@ import { AI_ENGINES } from "@/lib/brand";
 import { formatUsd } from "@/lib/plans";
 import { DailyBars } from "@/components/admin/DailyBars";
 import { UsersTable } from "@/components/admin/UsersTable";
+import { SetupChecklist } from "@/components/admin/SetupChecklist";
 
 export const dynamic = "force-dynamic";
 
@@ -47,6 +48,8 @@ export default async function AdminPage() {
             : "▲ Local file only. Data is lost on redeploy"}
         </p>
       </div>
+
+      <SetupChecklist />
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat label="Users" value={t.users} sub={`+${t.usersToday} today · +${t.users7d} this week · +${t.users30d} in 30 days`} />

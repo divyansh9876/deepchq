@@ -26,7 +26,13 @@ type DbShape = {
   recommendations: Recommendation[];
   leads: Lead[];
   publicAudits: PublicAudit[];
-  meta: { lastCronAt?: string | null };
+  meta: {
+    lastCronAt?: string | null;
+    /** Generated once when SESSION_SECRET isn't set, so logins survive restarts (kept in MongoDB). */
+    sessionSecret?: string;
+    /** Razorpay plan ids created automatically, keyed by plan_interval_currency_amount. */
+    razorpayPlans?: Record<string, string>;
+  };
 };
 
 export const COLLECTIONS = [
