@@ -25,7 +25,7 @@ export const GET = route(async () => {
     limits: limitsFor(user),
     usage: { brands: db.brands.list(user.id).length },
     billingEnabled: flags.billing(),
-    isAdmin: isAdmin(user.email),
+    isAdmin: isAdmin(user),
     liveEngines: AI_ENGINES.filter((e) => isLiveEngine(e.id)).map((e) => e.id),
   });
 });

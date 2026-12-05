@@ -14,6 +14,10 @@ export type User = {
   planRenewsAt?: Date | null;
   digestEnabled?: boolean;
   lastDigestAt?: Date | null;
+  /** "admin" can open /admin and manage users. */
+  role?: "admin" | null;
+  /** Set when an admin created the account or gave it a plan without payment. */
+  addedByAdmin?: boolean;
 };
 
 export type PlanId = "free" | "growth" | "agency";

@@ -25,7 +25,7 @@ function Stat({ label, value, sub }: { label: string; value: string | number; su
 export default async function AdminPage() {
   const me = await getSessionUser();
   if (!me) redirect("/login?next=/admin");
-  if (!isAdmin(me.email)) notFound();
+  if (!isAdmin(me)) notFound();
 
   const s = adminStats();
   const t = s.totals;
@@ -50,7 +50,7 @@ export default async function AdminPage() {
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat label="Users" value={t.users} sub={`+${t.usersToday} today · +${t.users7d} this week · +${t.users30d} in 30 days`} />
-        <Stat label="Paying" value={t.paying} sub={`${t.trials} on trial · est. ${formatUsd(t.mrrCents)}/mo`} />
+        <Stat label="Paying" value={t.paying} sub={`${t.trials} on trial · ${t.comped} free upgrades · est. ${formatUsd(t.mrrCents)}/mo`} />
         <Stat label="Scans run" value={t.scanRuns} sub={`${t.scanRuns7d} this week · ${t.answers} AI answers checked`} />
         <Stat label="Free audits (public tool)" value={t.freeAudits} sub={`${t.freeAudits7d} this week · ${t.freeAuditEmails} left an email`} />
       </div>
@@ -68,7 +68,7 @@ export default async function AdminPage() {
         <DailyBars title="Free audits per day" points={s.freeAuditsDaily} total={`${t.freeAudits} all time`} />
       </div>
 
-      <UsersTable rows={s.users} />
+      <UsersTable rows={s.users} meId={me.id} />
 
       <div className="grid gap-4 lg:grid-cols-2">
         <section className="card overflow-hidden">

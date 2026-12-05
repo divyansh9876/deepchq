@@ -1,6 +1,7 @@
 import { db } from "@/lib/db/client";
 import { effectivePlan, PLAN_PRICES } from "@/lib/plans";
 import type { PlanId } from "@/lib/types";
+import { isAdmin, isOwner } from "@/lib/auth/admin";
 
 const DAY = 86_400_000;
 const dayKey = (d: Date) => d.toISOString().slice(0, 10);
@@ -11,7 +12,9 @@ export type AdminUserRow = {
   email: string;
   name: string;
   plan: PlanId;
-  status: "paying" | "trial" | "free" | "trial ended";
+  status: "paying" | "trial" | "added by admin" | "free" | "trial ended";
+  admin: boolean;
+  owner: boolean;
   joined: string;
   brands: number;
   prompts: number;
@@ -41,10 +44,12 @@ export function adminStats(now = new Date()) {
   const plans: Record<PlanId, number> = { free: 0, growth: 0, agency: 0 };
   let paying = 0;
   let trials = 0;
+  let comped = 0;
   let mrrCents = 0;
   const statusOf = (u: (typeof d.users)[number]): AdminUserRow["status"] => {
     if (u.subscriptionStatus === "active") return "paying";
     if (u.trialEndsAt) return u.trialEndsAt.getTime() > now.getTime() ? "trial" : "trial ended";
+    if (u.planTier !== "free") return "added by admin";
     return "free";
   };
   for (const u of d.users) {
@@ -56,6 +61,7 @@ export function adminStats(now = new Date()) {
       if (plan !== "free") mrrCents += PLAN_PRICES[plan].monthly;
     }
     if (s === "trial") trials += 1;
+    if (s === "added by admin") comped += 1;
   }
 
   // ----- scans: one "run" = one scan of a brand across its prompts and engines
@@ -101,6 +107,8 @@ export function adminStats(now = new Date()) {
         name: u.name,
         plan: effectivePlan(u),
         status: statusOf(u),
+        admin: isAdmin(u),
+        owner: isOwner(u.email),
         joined: u.createdAt.toISOString(),
         brands: r?.brands ?? 0,
         prompts: r?.prompts ?? 0,
@@ -123,6 +131,7 @@ export function adminStats(now = new Date()) {
       users30d: count(d.users, 30),
       paying,
       trials,
+      comped,
       mrrCents,
       brands: d.brands.length,
       prompts: d.prompts.length,
