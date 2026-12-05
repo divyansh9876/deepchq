@@ -5,3 +5,7 @@ node_modules
 data/
 .DS_Store
 *.tsbuildinfo
+
+# Google service account keys
+*service-account*.json
+gcp-*.json
