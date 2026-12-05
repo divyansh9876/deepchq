@@ -23,6 +23,11 @@ services:
       # Durable storage in MongoDB (needed on the free plan, which has no disk). See README.
       - key: MONGODB_URI
         sync: false
+      # Sign in with Google. Redirect URI: https://www.deepchq.com/api/auth/google/callback
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
       # Comma-separated emails that can open /admin (falls back to ADMIN_EMAIL)
       - key: ADMIN_EMAILS
         sync: false

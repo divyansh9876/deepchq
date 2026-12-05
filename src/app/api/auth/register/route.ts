@@ -5,8 +5,7 @@ import { newId } from "@/lib/id";
 import { hashPassword } from "@/lib/auth/password";
 import { setSessionCookie } from "@/lib/auth/session";
 import { clientIp, HttpError, rateLimit, route } from "@/lib/http";
-import { button, esc, layout, notifyAdmin, sendEmail } from "@/lib/email";
-import { SITE_URL } from "@/lib/env";
+import { welcomeNewUser } from "@/lib/auth/signup";
 import { TRIAL_DAYS } from "@/lib/plans";
 
 const schema = z.object({
@@ -38,17 +37,7 @@ export const POST = route(async (req) => {
     throw new HttpError(400, "That email is already registered. Try logging in.");
   }
 
-  void sendEmail({
-    to: email,
-    subject: "Welcome to Deepchq: your first AI visibility report",
-    html: layout(
-      "Welcome to Deepchq",
-      `<p style="color:#475569">Add your brand and we'll generate starter prompts, audit your site for AI crawlers, and run your first scan automatically.${
-        trial ? ` Your ${TRIAL_DAYS}-day Growth trial is active, with all six engines included.` : ""
-      }</p>${button(`${SITE_URL}/dashboard`, "Add your brand")}`,
-    ),
-  });
-  void notifyAdmin("New signup", `<p>${esc(email)} signed up (${trial ? "Growth trial" : "free"}).</p>`);
+  welcomeNewUser(email, trial);
 
   const res = NextResponse.json({ userId: id });
   setSessionCookie(res, id);

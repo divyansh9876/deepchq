@@ -54,6 +54,10 @@ Render's free plan has no disk, so the JSON file starts empty on every deploy an
 
 If the restore at boot fails, `/api/health` returns 503 and nothing is written, so an empty server can never overwrite MongoDB. Use a different `MONGODB_DB` for local development.
 
+### Sign in with Google
+
+Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` from a Google Cloud OAuth client (type **Web application**) whose **Authorized redirect URIs** include `https://www.deepchq.com/api/auth/google/callback`. The login and signup pages then show **Continue with Google**. A new Google user gets an account automatically, and an existing account with the same verified email is logged straight in.
+
 ### Admin panel
 
 `/admin` shows sign-ups, plans, trials and paid subscriptions, brands, scans and free audits over time, plus every user with their usage. Only signed-in users whose email is in `ADMIN_EMAILS` (comma-separated; falls back to `ADMIN_EMAIL`) can open it; everyone else gets a 404.
