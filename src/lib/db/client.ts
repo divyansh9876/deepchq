@@ -80,7 +80,7 @@ function readDb(): DbShape {
   const file = dbPath();
   if (!fs.existsSync(file)) {
     const data = emptyDb();
-    writeDb(data);
+    writeDb(data, false);
     return data;
   }
   const stat = fs.statSync(file);
@@ -98,14 +98,42 @@ function readDb(): DbShape {
   return data;
 }
 
-function writeDb(data: DbShape) {
+function writeDb(data: DbShape, notify = true) {
   const file = dbPath();
   const tmp = `${file}.${process.pid}.tmp`;
   fs.writeFileSync(tmp, JSON.stringify(data));
   fs.renameSync(tmp, file);
   const stat = fs.statSync(file);
   g.__deepchqDb = { file, mtimeMs: stat.mtimeMs, size: stat.size, data };
+  if (notify) for (const fn of writeListeners) fn();
 }
+
+// On globalThis: Next bundles instrumentation and route handlers separately, so a module-level
+// Set would give the startup code and the request code two different listener lists.
+const gl = globalThis as unknown as { __deepchqWriteListeners?: Set<() => void> };
+const writeListeners = (gl.__deepchqWriteListeners ??= new Set<() => void>());
+
+/** Storage plumbing for the Google Sheets backup (src/lib/db/sync.ts). */
+export const store = {
+  onWrite(fn: () => void) {
+    writeListeners.add(fn);
+  },
+  snapshot() {
+    const d = readDb();
+    return { collections: Object.fromEntries(COLLECTIONS.map((k) => [k, d[k] as unknown[]])), meta: d.meta as Record<string, unknown> };
+  },
+  isEmpty() {
+    const d = readDb();
+    return COLLECTIONS.every((k) => d[k].length === 0);
+  },
+  /** Replaces the local file with a restored copy, without echoing it back to the sheet. */
+  replace(snap: { collections: Record<string, unknown[]>; meta: Record<string, unknown> }) {
+    const data = emptyDb();
+    for (const key of COLLECTIONS) (data[key] as unknown[]) = (snap.collections[key] ?? []).map((r) => reviveDates(r));
+    data.meta = snap.meta as DbShape["meta"];
+    writeDb(data, false);
+  },
+};
 
 function mutate<T>(fn: (data: DbShape) => T): T {
   const data = readDb();
