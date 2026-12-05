@@ -40,11 +40,11 @@ export const POST = route(async (req) => {
 
   void sendEmail({
     to: email,
-    subject: "Welcome to Deepchq — your first AI visibility report",
+    subject: "Welcome to Deepchq: your first AI visibility report",
     html: layout(
       "Welcome to Deepchq",
       `<p style="color:#475569">Add your brand and we'll generate starter prompts, audit your site for AI crawlers, and run your first scan automatically.${
-        trial ? ` Your ${TRIAL_DAYS}-day Growth trial is active — all six engines included.` : ""
+        trial ? ` Your ${TRIAL_DAYS}-day Growth trial is active, with all six engines included.` : ""
       }</p>${button(`${SITE_URL}/dashboard`, "Add your brand")}`,
     ),
   });

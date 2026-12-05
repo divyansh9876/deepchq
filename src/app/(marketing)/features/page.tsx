@@ -3,6 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { AI_ENGINES, BRAND_NAME } from "@/lib/brand";
 import { FEATURES, STEPS } from "@/lib/marketing";
+import { OrbitScene } from "@/components/marketing/Scenes";
 
 export const metadata: Metadata = pageMetadata({
   title: "Features: Prompt Tracking, Multi-Engine Scans & GEO Audits",
@@ -13,13 +14,16 @@ export const metadata: Metadata = pageMetadata({
 export default function FeaturesPage() {
   return (
     <main className="mx-auto max-w-6xl px-6 py-16">
-      <div className="max-w-3xl">
-        <p className="text-sm font-semibold uppercase tracking-wide text-brand-600">Product</p>
-        <h1 className="mt-3 font-display text-4xl font-semibold text-slate-900">A GEO stack, not another keyword ranker</h1>
-        <p className="mt-4 text-lg text-slate-600">
-          Track the prompts that matter, scan the engines your buyers use, audit whether models can cite you, and get a
-          ranked list of what to do next.
-        </p>
+      <div className="grid items-center gap-10 md:grid-cols-[1.2fr_1fr]">
+        <div className="max-w-3xl">
+          <p className="text-sm font-semibold uppercase tracking-wide text-brand-600">Product</p>
+          <h1 className="mt-3 font-display text-4xl font-semibold text-slate-900">A GEO stack, not another keyword ranker</h1>
+          <p className="mt-4 text-lg text-slate-600">
+            Track the prompts that matter, scan the engines your buyers use, audit whether models can cite you, and get a
+            ranked list of what to do next.
+          </p>
+        </div>
+        <OrbitScene />
       </div>
 
       <div className="mt-14 grid gap-6 md:grid-cols-2">

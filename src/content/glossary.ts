@@ -15,7 +15,7 @@ export const GLOSSARY: Term[] = [
   {
     slug: "answer-engine-optimization",
     term: "Answer Engine Optimization (AEO)",
-    short: "Optimising content so that answer-style systems — AI assistants, voice assistants and featured snippets — use it to answer questions directly.",
+    short: "Optimising content so that answer-style systems (AI assistants, voice assistants and featured snippets) use it to answer questions directly.",
     body: [
       "AEO predates generative AI and originally targeted featured snippets and voice search. Today the term is largely interchangeable with GEO.",
     ],
@@ -36,7 +36,7 @@ export const GLOSSARY: Term[] = [
     term: "Citation rate",
     short: "The percentage of AI answers that link to or cite a brand's own domain as a source.",
     body: [
-      "Citation rate is usually lower than mention rate. A large gap means engines talk about you using other people's pages — a sign your own content isn't the clearest source.",
+      "Citation rate is usually lower than mention rate. A large gap means engines talk about you using other people's pages, a sign your own content isn't the clearest source.",
     ],
     related: ["ai-visibility", "source-mix"],
     guide: "how-to-get-cited-by-perplexity",
@@ -64,7 +64,7 @@ export const GLOSSARY: Term[] = [
     slug: "prompt-research",
     term: "Prompt research",
     short: "Finding and prioritising the conversational questions buyers ask AI assistants, across awareness, consideration and decision stages.",
-    body: ["It is the AI-era equivalent of keyword research. Prompts are longer and carry more context — budget, location, team size — than search keywords."],
+    body: ["It is the AI-era equivalent of keyword research. Prompts are longer and carry more context (budget, location, team size) than search keywords."],
     related: ["prompt-tracking", "tofu-mofu-bofu"],
     guide: "ai-search-prompt-research",
   },
@@ -133,7 +133,7 @@ export const GLOSSARY: Term[] = [
   {
     slug: "entity",
     term: "Entity",
-    short: "A distinct, identifiable thing — a company, product, person or place — that search engines and models represent as one concept.",
+    short: "A distinct, identifiable thing, such as a company, product, person or place, that search engines and models represent as one concept.",
     body: ["Clear entity signals (consistent name and description, Organization schema with sameAs links, authoritative profiles) help engines connect every mention to the right brand."],
     related: ["schema-markup", "parametric-knowledge"],
     guide: "schema-markup-for-ai-search",
@@ -165,7 +165,7 @@ export const GLOSSARY: Term[] = [
     slug: "source-mix",
     term: "Source mix",
     short: "The set of domains AI engines cite when answering prompts in your category.",
-    body: ["Analysing the source mix shows which publications, review sites and communities shape AI answers — and where earning a mention would have the most effect."],
+    body: ["Analysing the source mix shows which publications, review sites and communities shape AI answers, and where earning a mention would have the most effect."],
     related: ["citation-rate", "competitor-gap"],
   },
   {

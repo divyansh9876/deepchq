@@ -29,7 +29,7 @@ export const POST = route(async (req) => {
       subject: "Reset your Deepchq password",
       html: layout(
         "Reset your password",
-        `<p style="color:#475569">Someone asked to reset the password for this account. If that was you, choose a new one below. The link works once and expires in 1 hour.</p>${button(link, "Choose a new password")}<p style="color:#94a3b8;font-size:13px;margin-top:20px">If you didn't ask for this, ignore this email — your password stays the same.</p>`,
+        `<p style="color:#475569">Someone asked to reset the password for this account. If that was you, choose a new one below. The link works once and expires in 1 hour.</p>${button(link, "Choose a new password")}<p style="color:#94a3b8;font-size:13px;margin-top:20px">If you didn't ask for this, ignore this email. Your password stays the same.</p>`,
       ),
     });
   }

@@ -12,7 +12,7 @@ const schema = z.object({
   plan: z.string().trim().max(40).default(""),
   message: z.string().trim().min(1).max(4000),
   source: z.string().trim().max(60).default("contact"),
-  website: z.string().max(500).optional(), // honeypot — bots fill it, humans never see it
+  website: z.string().max(500).optional(), // honeypot: bots fill it, humans never see it
 });
 
 export const POST = route(async (req) => {

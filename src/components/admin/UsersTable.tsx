@@ -230,7 +230,7 @@ export function UsersTable({ rows, meId }: { rows: AdminUserRow[]; meId: string 
                     <select
                       value={r.plan}
                       disabled={busy || r.status === "paying"}
-                      title={r.status === "paying" ? "Pays through Razorpay — change it there" : "Change plan (no payment needed)"}
+                      title={r.status === "paying" ? "Pays through Razorpay, so change it there" : "Change plan (no payment needed)"}
                       onChange={(e) => patch(r, { plan: e.target.value }, `${r.email} is now on ${e.target.value}`)}
                       className="rounded-md border border-slate-200 bg-white px-1.5 py-1 text-sm capitalize disabled:bg-slate-50"
                       aria-label={`Plan for ${r.email}`}
@@ -242,7 +242,7 @@ export function UsersTable({ rows, meId }: { rows: AdminUserRow[]; meId: string 
                     <span className={`ml-1.5 rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 ${STATUS_TONE[r.status]}`}>{r.status}</span>
                   </td>
                   <td className="px-4 py-2.5">
-                    <label className="flex items-center gap-1.5 text-xs text-slate-600" title={r.owner ? "Owner — always an admin" : r.id === meId ? "You can't remove your own access" : ""}>
+                    <label className="flex items-center gap-1.5 text-xs text-slate-600" title={r.owner ? "Owner, always an admin" : r.id === meId ? "You can't remove your own access" : ""}>
                       <input
                         type="checkbox"
                         checked={r.admin}

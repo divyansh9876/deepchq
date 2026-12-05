@@ -63,7 +63,7 @@ function Settings() {
       handler: async (r) => {
         const ok = await api("/api/billing/verify", { method: "POST", json: r });
         if (ok) {
-          toast("Payment received — welcome aboard!");
+          toast("Payment received. Welcome aboard!");
           await reload();
         }
         setBusy("");
@@ -106,7 +106,7 @@ function Settings() {
           <p className="mt-1 text-2xl font-bold capitalize text-slate-900">{user.plan === "free" ? "Starter (free)" : user.plan}</p>
           <p className="mt-1 text-sm text-slate-500">
             {user.subscriptionStatus === "active" && user.planRenewsAt && `Renews ${fmtDate(user.planRenewsAt)}`}
-            {user.subscriptionStatus === "cancelling" && `Cancelled — active until ${fmtDate(user.planRenewsAt) || "the end of the period"}`}
+            {user.subscriptionStatus === "cancelling" && `Cancelled. Active until ${fmtDate(user.planRenewsAt) || "the end of the period"}`}
             {!user.subscriptionStatus && user.trialEndsAt && `Trial ends ${fmtDate(user.trialEndsAt)}`}
           </p>
           <ul className="mt-4 space-y-2 text-sm text-slate-600">
@@ -132,7 +132,7 @@ function Settings() {
             <input type="checkbox" className="h-5 w-5 accent-brand-600" checked={user.digestEnabled} onChange={(e) => toggleDigest(e.target.checked)} />
           </label>
           <p className="mt-6 text-xs text-slate-400">
-            Live engines on this workspace: {me.liveEngines.length ? me.liveEngines.join(", ") : "none configured — results are estimated"}.
+            Live engines on this workspace: {me.liveEngines.length ? me.liveEngines.join(", ") : "none configured, so results are estimated"}.
           </p>
         </div>
       </section>

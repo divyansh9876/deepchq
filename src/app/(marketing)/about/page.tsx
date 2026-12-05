@@ -17,7 +17,7 @@ export default function AboutPage() {
         <h1 className="mt-3 font-display text-4xl font-semibold text-slate-900">AI search is already a channel. Most brands cannot see it.</h1>
         <p className="mt-5 text-lg leading-relaxed text-slate-600">
           Buyers ask ChatGPT and Perplexity before they click a blue link. If those answers name a
-          competitor — or nobody — you lose the consideration set without ever showing up in Search Console.
+          competitor (or nobody at all), you lose the consideration set without ever showing up in Search Console.
         </p>
         <p className="mt-4 leading-relaxed text-slate-600">
           {BRAND_NAME} exists to make generative engine visibility measurable. We started as an internal
@@ -61,7 +61,7 @@ export default function AboutPage() {
         <h2 className="text-2xl font-bold text-slate-900">How we work</h2>
         <div className="mt-8 grid gap-6 md:grid-cols-3">
           {[
-            { t: "Live data first", d: "Where an engine offers an official API we query it for real and show the exact answer. Where it doesn't, results are labelled Estimated — never passed off as live." },
+            { t: "Live data first", d: "Where an engine offers an official API we query it for real and show the exact answer. Where it doesn't, results are labelled Estimated. We never pass them off as live." },
             { t: "Automation by default", d: "Prompts, audits, scans, recommendations and email digests run on a schedule so GEO becomes a habit, not a project." },
             { t: "We eat our own cooking", d: "This site ships the robots.txt, llms.txt, schema and answer-first guides we recommend to customers." },
           ].map((x) => (

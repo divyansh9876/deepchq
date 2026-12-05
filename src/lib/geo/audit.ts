@@ -220,7 +220,7 @@ export async function runGeoAudit(brandId: string, url: string): Promise<GeoAudi
   }
   crawl.push(
     sitemapListed
-      ? check("XML sitemap", "pass", "medium", "Sitemap found — crawlers can discover every page.")
+      ? check("XML sitemap", "pass", "medium", "Sitemap found, so crawlers can discover every page.")
       : check(
           "XML sitemap",
           "warn",
@@ -232,7 +232,7 @@ export async function runGeoAudit(brandId: string, url: string): Promise<GeoAudi
 
   crawl.push(
     llmsTxt
-      ? check("llms.txt", "pass", "low", "llms.txt found — a curated map of your key pages for LLM tools.")
+      ? check("llms.txt", "pass", "low", "llms.txt found: a curated map of your key pages for LLM tools.")
       : check(
           "llms.txt",
           "warn",
@@ -270,7 +270,7 @@ export async function runGeoAudit(brandId: string, url: string): Promise<GeoAudi
     );
     content.push(
       h1s === 1
-        ? check("Single H1", "pass", "medium", "Exactly one H1 — a clear topic signal.")
+        ? check("Single H1", "pass", "medium", "Exactly one H1, a clear topic signal.")
         : check(
             "Single H1",
             "warn",

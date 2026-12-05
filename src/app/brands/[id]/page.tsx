@@ -48,7 +48,7 @@ function LiveBadge({ live }: { live?: boolean }) {
       <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-500" />Live
     </span>
   ) : (
-    <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-500" title="No public API or key — modelled estimate">Estimated</span>
+    <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-500" title="No public API or key, so this is a modelled estimate">Estimated</span>
   );
 }
 
@@ -355,7 +355,7 @@ function BrandReport() {
     const r = await api(`/api/brands/${id}/${kind}`, { method: "POST" });
     setBusy("");
     if (r) {
-      toast(kind === "scan" ? "Scan complete — report updated" : "Audit complete");
+      toast(kind === "scan" ? "Scan complete. Report updated" : "Audit complete");
       await load();
       if (kind === "audit") setTab("audit");
     }
@@ -537,7 +537,7 @@ function BrandReport() {
             <h3 className="font-semibold text-slate-900">Prompt × engine results</h3>
             <p className="mt-1 text-xs text-slate-500">Click any cell to read the full answer, then use <kbd className="kbd">←</kbd> <kbd className="kbd">→</kbd> to browse.</p>
             {data.scans.length === 0 ? (
-              <p className="mt-6 text-sm text-slate-500">No results yet — the first scan runs automatically, or hit “Run scan now”.</p>
+              <p className="mt-6 text-sm text-slate-500">No results yet. The first scan runs automatically, or hit “Run scan now”.</p>
             ) : (
               <div className="mt-4 overflow-x-auto">
                 <table className="w-full min-w-[560px] text-sm">
@@ -694,7 +694,7 @@ function BrandReport() {
               {celebrate > 0 && doneCount === recommendations.length && <Confetti key={celebrate} count={26} />}
               <div className="flex items-center justify-between text-sm">
                 <span className="font-medium text-slate-900">
-                  {doneCount === recommendations.length ? "Every action done — the next scan will show the impact." : `${doneCount} of ${recommendations.length} actions done`}
+                  {doneCount === recommendations.length ? "Every action done. The next scan will show the impact." : `${doneCount} of ${recommendations.length} actions done`}
                 </span>
                 <span className="text-slate-500">{Math.round((doneCount / recommendations.length) * 100)}%</span>
               </div>

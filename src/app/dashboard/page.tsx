@@ -97,7 +97,7 @@ export default function DashboardPage() {
       {showForm && !atLimit && (
         <form onSubmit={createBrand} className="pop-in card mt-6 border-brand-100 shadow-md">
           <h2 className="font-semibold text-slate-900">Add a brand</h2>
-          <p className="mt-1 text-sm text-slate-500">We&apos;ll generate prompts, audit the site and run the first scan automatically — about a minute.</p>
+          <p className="mt-1 text-sm text-slate-500">We&apos;ll generate prompts, audit the site and run the first scan automatically. It takes about a minute.</p>
           <div className="mt-5 grid gap-4 md:grid-cols-2">
             <label className="text-sm font-medium text-slate-700">
               Brand name

@@ -109,7 +109,7 @@ export async function applySubscription(sub: Subscription) {
         to: user.email,
         subject: `You're on Deepchq ${plan === "agency" ? "Agency" : "Growth"}`,
         html: layout(
-          "Payment received — thank you",
+          "Payment received. Thank you!",
           `<p style="color:#475569">Your ${plan} plan is active. Scheduled scans now run ${plan === "agency" ? "daily" : "weekly"} across all six engines.</p>${button(`${SITE_URL}/dashboard`, "Go to dashboard")}`,
         ),
       });
