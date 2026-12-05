@@ -6,7 +6,9 @@ import { useSearchParams } from "next/navigation";
 import { useMe } from "@/components/app/AppShell";
 import { useApi, useToast } from "@/components/app/ui";
 import { PLANS } from "@/lib/marketing";
-import { ANNUAL_SAVING_PCT, PLAN_PRICES, formatUsd } from "@/lib/plans";
+import { ANNUAL_SAVING_PCT, formatPrice, planPrice } from "@/lib/plans";
+import { useCurrency } from "@/lib/useCurrency";
+import { CurrencySwitch } from "@/components/CurrencySwitch";
 import { track } from "@/lib/track";
 
 type RzpOptions = Record<string, unknown> & { handler: (r: Record<string, string>) => void };
@@ -33,6 +35,7 @@ function Settings() {
   const toast = useToast();
   const params = useSearchParams();
   const [annual, setAnnual] = useState(false);
+  const [currency, setCurrency] = useCurrency();
   const [busy, setBusy] = useState("");
   const highlight = params.get("upgrade");
 
@@ -47,7 +50,7 @@ function Settings() {
     setBusy(plan);
     const d = await api<{ subscriptionId: string; keyId: string; email: string; name: string }>("/api/billing/checkout", {
       method: "POST",
-      json: { plan, interval: annual ? "annual" : "monthly" },
+      json: { plan, interval: annual ? "annual" : "monthly", currency },
     });
     if (!d) return setBusy("");
     if (!(await loadRazorpay()) || !window.Razorpay) {
@@ -64,7 +67,8 @@ function Settings() {
       handler: async (r) => {
         const ok = await api("/api/billing/verify", { method: "POST", json: r });
         if (ok) {
-          const price = PLAN_PRICES[plan];
+          // Ad platforms get the USD value, so campaigns compare like with like.
+          const price = planPrice(plan, "USD");
           track("purchase", { plan, id: r.razorpay_payment_id, value: (annual ? price.annualPerMonth * 12 : price.monthly) / 100 });
           toast("Payment received. Welcome aboard!");
           await reload();
@@ -151,7 +155,8 @@ function Settings() {
         <div className="mt-6 grid gap-5 md:grid-cols-3">
           {PLANS.map((p) => {
             const paid = p.id !== "free";
-            const price = paid ? formatUsd(annual ? PLAN_PRICES[p.id].annualPerMonth : PLAN_PRICES[p.id].monthly) : "$0";
+            const pr = paid ? planPrice(p.id, currency) : null;
+            const price = pr ? formatPrice(annual ? pr.annualPerMonth : pr.monthly, currency) : currency === "INR" ? "₹0" : "$0";
             const current = user.plan === p.id && (p.id === "free" || user.subscriptionStatus === "active");
             return (
               <div key={p.id} className={`card spotlight flex flex-col ${highlight === p.id ? "ring-2 ring-fuchsia-300" : ""} ${p.featured ? "border-brand-300" : ""}`}>
@@ -173,7 +178,8 @@ function Settings() {
             );
           })}
         </div>
-        <p className="mt-4 text-center text-xs text-slate-400">Payments are processed securely by Razorpay. Prices in USD.</p>
+        <CurrencySwitch currency={currency} onChange={setCurrency} className="mt-4" />
+        <p className="mt-1 text-center text-xs text-slate-400">Payments are processed securely by Razorpay.</p>
       </section>
     </main>
   );

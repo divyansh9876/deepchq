@@ -3,7 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { PLANS } from "@/lib/marketing";
-import { ANNUAL_SAVING_PCT, PLAN_PRICES, TRIAL_DAYS, formatUsd } from "@/lib/plans";
+import { ANNUAL_SAVING_PCT, TRIAL_DAYS, formatPrice, planPrice } from "@/lib/plans";
+import { useCurrency } from "@/lib/useCurrency";
+import { CurrencySwitch } from "@/components/CurrencySwitch";
 
 const extras = [
   { t: "Annual billing", d: "Save about 20% on Growth and Agency when you pay yearly.", wash: "bg-amber-50 border-amber-100" },
@@ -25,6 +27,7 @@ const PLAN_CHECK: Record<string, string> = {
 
 export function PricingGrid() {
   const [annual, setAnnual] = useState(false);
+  const [currency, setCurrency] = useCurrency();
 
   return (
     <>
@@ -50,7 +53,8 @@ export function PricingGrid() {
       <div className="mt-10 grid gap-6 md:grid-cols-3">
         {PLANS.map((p) => {
           const paid = p.id !== "free";
-          const price = !paid ? p.price : annual ? formatUsd(PLAN_PRICES[p.id].annualPerMonth) : p.price;
+          const pr = paid ? planPrice(p.id, currency) : null;
+          const price = !pr ? (currency === "INR" ? "₹0" : p.price) : formatPrice(annual ? pr.annualPerMonth : pr.monthly, currency);
           const period = !paid ? p.period : annual ? "/ month, billed yearly" : p.period;
           return (
             <div key={p.id} className={`spotlight flex flex-col rounded-2xl border p-6 shadow-sm transition hover:-translate-y-1 ${PLAN_WRAP[p.id]}`}>
@@ -64,12 +68,12 @@ export function PricingGrid() {
                 {price}
                 <span className="text-base font-normal text-slate-500">{period}</span>
               </p>
-              {paid && (
+              {pr && (
                 <p className="mt-1 text-xs font-medium text-slate-500">
                   {annual
-                    ? `${formatUsd(PLAN_PRICES[p.id].annualPerMonth * 12)} billed once a year`
+                    ? `${formatPrice(pr.annualPerMonth * 12, currency)} billed once a year`
                     : p.id === "growth"
-                      ? "Less than $1 a day · cancel anytime"
+                      ? `About ${currency === "INR" ? `₹${Math.ceil(pr.monthly / 100 / 30)}` : `${Math.ceil(pr.monthly / 30)}¢`} a day · cancel anytime`
                       : "Cancel anytime"}
                 </p>
               )}
@@ -98,6 +102,8 @@ export function PricingGrid() {
           );
         })}
       </div>
+
+      <CurrencySwitch currency={currency} onChange={setCurrency} className="mt-6" />
 
       <div className="mt-16 grid gap-6 md:grid-cols-3">
         {extras.map((x) => (

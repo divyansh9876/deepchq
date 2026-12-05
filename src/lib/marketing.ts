@@ -1,4 +1,4 @@
-import { PLAN_PRICES, TRIAL_DAYS, formatUsd } from "@/lib/plans";
+import { PLAN_PRICES, PLAN_PRICES_INR, TRIAL_DAYS, formatPrice, formatUsd } from "@/lib/plans";
 export const NAV_LINKS = [
   { href: "/features", label: "Features" },
   { href: "/tools/geo-audit", label: "Free audit" },
@@ -204,6 +204,10 @@ export const FAQS = [
   {
     q: "Do you offer annual billing?",
     a: `Yes. Growth drops to ${formatUsd(PLAN_PRICES.growth.annualPerMonth)}/month and Agency to ${formatUsd(PLAN_PRICES.agency.annualPerMonth)}/month when billed annually (about 20% off). Pick annual at checkout.`,
+  },
+  {
+    q: "Do you have prices in Indian rupees?",
+    a: `Yes. In India, Growth is ${formatPrice(PLAN_PRICES_INR.growth.monthly, "INR")}/month and Agency is ${formatPrice(PLAN_PRICES_INR.agency.monthly, "INR")}/month, payable by UPI, Indian cards or netbanking. The pricing page shows rupees automatically when you're in India, and you can switch currency below the plans.`,
   },
 ] as const;
 

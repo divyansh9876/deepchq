@@ -5,11 +5,11 @@ import { PricingGrid } from "@/components/marketing/PricingGrid";
 import { BRAND_NAME } from "@/lib/brand";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ORG_ID, absolute, faqLd } from "@/lib/seo";
-import { PLAN_PRICES } from "@/lib/plans";
+import { PLAN_PRICES, PLAN_PRICES_INR, formatPrice, formatUsd } from "@/lib/plans";
 
 export const metadata: Metadata = pageMetadata({
   title: "Pricing",
-  description: "Deepchq is free for one brand. Growth is $19/month for all six AI engines, 3 brands, weekly automated scans and CSV export, with a 14-day free trial and no card. Agency is $99/month for 15 brands and scans every 3 days.",
+  description: `Deepchq is free for one brand. Growth is ${formatUsd(PLAN_PRICES.growth.monthly)}/month (${formatPrice(PLAN_PRICES_INR.growth.monthly, "INR")} in India) for all six AI engines, 3 brands and weekly automated scans, with a 14-day free trial and no card. Agency is ${formatUsd(PLAN_PRICES.agency.monthly)}/month (${formatPrice(PLAN_PRICES_INR.agency.monthly, "INR")}) for 15 brands.`,
   path: "/pricing",
 });
 
@@ -44,6 +44,8 @@ export default function PricingPage() {
               { "@type": "Offer", name: "Starter", price: "0", priceCurrency: "USD" },
               { "@type": "Offer", name: "Growth", price: String(PLAN_PRICES.growth.monthly / 100), priceCurrency: "USD", url: absolute("/pricing") },
               { "@type": "Offer", name: "Agency", price: String(PLAN_PRICES.agency.monthly / 100), priceCurrency: "USD", url: absolute("/pricing") },
+              { "@type": "Offer", name: "Growth (India)", price: String(PLAN_PRICES_INR.growth.monthly / 100), priceCurrency: "INR", eligibleRegion: { "@type": "Country", name: "IN" }, url: absolute("/pricing") },
+              { "@type": "Offer", name: "Agency (India)", price: String(PLAN_PRICES_INR.agency.monthly / 100), priceCurrency: "INR", eligibleRegion: { "@type": "Country", name: "IN" }, url: absolute("/pricing") },
             ],
           },
           faqLd(pricingFaqs),

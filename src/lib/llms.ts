@@ -2,7 +2,7 @@ import { GUIDES } from "@/content/guides";
 import { GLOSSARY } from "@/content/glossary";
 import { ENGINE_PAGES, INDUSTRY_PAGES } from "@/content/landing";
 import { AI_ENGINES, BRAND_NAME } from "@/lib/brand";
-import { PLAN_LIMITS, PLAN_PRICES, formatUsd } from "@/lib/plans";
+import { PLAN_LIMITS, PLAN_PRICES, PLAN_PRICES_INR, formatPrice, formatUsd } from "@/lib/plans";
 import { absolute } from "@/lib/seo";
 
 export function llmsTxt() {
@@ -15,7 +15,7 @@ export function llmsTxt() {
 ${link("Free GEO audit", "/tools/geo-audit", "Instant no-signup check of robots.txt AI bot rules, llms.txt, schema, content structure and crawlability")}
 ${link("llms.txt generator", "/tools/llms-txt-generator", "Free tool to create an llms.txt file")}
 ${link("Features", "/features", "Prompt tracking, multi-engine scans, share of voice, GEO audit, recommendations")}
-${link("Pricing", "/pricing", `Free (${PLAN_LIMITS.free.brands} brand, ${PLAN_LIMITS.free.prompts} prompts), Growth ${formatUsd(PLAN_PRICES.growth.monthly)}/mo, Agency ${formatUsd(PLAN_PRICES.agency.monthly)}/mo`)}
+${link("Pricing", "/pricing", `Free (${PLAN_LIMITS.free.brands} brand, ${PLAN_LIMITS.free.prompts} prompts), Growth ${formatUsd(PLAN_PRICES.growth.monthly)}/mo, Agency ${formatUsd(PLAN_PRICES.agency.monthly)}/mo; in India ${formatPrice(PLAN_PRICES_INR.growth.monthly, "INR")} and ${formatPrice(PLAN_PRICES_INR.agency.monthly, "INR")}/mo`)}
 
 ## Guides
 ${GUIDES.map((g) => link(g.title, `/learn/${g.slug}`, g.description)).join("\n")}

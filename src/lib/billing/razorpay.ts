@@ -3,7 +3,7 @@ import { db } from "@/lib/db/client";
 import { button, layout, notifyAdmin, sendEmail } from "@/lib/email";
 import { SITE_URL } from "@/lib/env";
 import { HttpError } from "@/lib/http";
-import { PLAN_PRICES } from "@/lib/plans";
+import { planPrice, type Currency } from "@/lib/plans";
 import type { PlanId } from "@/lib/types";
 
 export type Interval = "monthly" | "annual";
@@ -18,12 +18,10 @@ function auth() {
   return { id, secret, header: `Basic ${Buffer.from(`${id}:${secret}`).toString("base64")}` };
 }
 
-export function razorpayPlanId(plan: PaidPlan, interval: Interval) {
-  return process.env[`RAZORPAY_PLAN_${plan.toUpperCase()}_${interval.toUpperCase()}`]?.trim() || null;
+/** Optional hand-made plan ids: RAZORPAY_PLAN_GROWTH_MONTHLY (USD) or RAZORPAY_PLAN_GROWTH_MONTHLY_INR. */
+export function razorpayPlanId(plan: PaidPlan, interval: Interval, currency: Currency = "USD") {
+  return process.env[`RAZORPAY_PLAN_${plan.toUpperCase()}_${interval.toUpperCase()}${currency === "INR" ? "_INR" : ""}`]?.trim() || null;
 }
-
-/** Currency for subscription plans. USD needs international payments switched on in Razorpay. */
-export const billingCurrency = () => (process.env.RAZORPAY_CURRENCY?.trim() || "USD").toUpperCase();
 
 /** "test" or "live", from the public key id. */
 export function razorpayMode(): "test" | "live" | null {
@@ -38,11 +36,11 @@ const creating = new Map<string, Promise<string>>();
  * created earlier, otherwise a new one created now from PLAN_PRICES. A price change makes a new plan,
  * so existing subscribers keep the price they signed up at.
  */
-export async function ensurePlanId(plan: PaidPlan, interval: Interval): Promise<string> {
-  const fromEnv = razorpayPlanId(plan, interval);
+export async function ensurePlanId(plan: PaidPlan, interval: Interval, currency: Currency = "USD"): Promise<string> {
+  const fromEnv = razorpayPlanId(plan, interval, currency);
   if (fromEnv) return fromEnv;
-  const currency = billingCurrency();
-  const amount = interval === "annual" ? PLAN_PRICES[plan].annualPerMonth * 12 : PLAN_PRICES[plan].monthly;
+  const price = planPrice(plan, currency);
+  const amount = interval === "annual" ? price.annualPerMonth * 12 : price.monthly;
   const key = `${plan}_${interval}_${currency}_${amount}`;
   const known = db.meta.get().razorpayPlans?.[key];
   if (known) return known;
@@ -57,7 +55,7 @@ export async function ensurePlanId(plan: PaidPlan, interval: Interval): Promise<
           period: interval === "annual" ? "yearly" : "monthly",
           interval: 1,
           item: { name: `Deepchq ${label} (${interval})`, amount, currency, description: `Deepchq ${label} plan, billed ${interval === "annual" ? "yearly" : "monthly"}` },
-          notes: { app: "deepchq", plan, interval },
+          notes: { app: "deepchq", plan, interval, currency },
         }),
       });
       db.meta.set({ razorpayPlans: { ...(db.meta.get().razorpayPlans ?? {}), [key]: created.id } });
@@ -87,18 +85,18 @@ type Subscription = {
   id: string;
   status: string;
   current_end?: number | null;
-  notes?: { userId?: string; plan?: string; interval?: string };
+  notes?: { userId?: string; plan?: string; interval?: string; currency?: string };
 };
 
-export async function createSubscription(userId: string, email: string, plan: PaidPlan, interval: Interval) {
-  const planId = await ensurePlanId(plan, interval);
+export async function createSubscription(userId: string, email: string, plan: PaidPlan, interval: Interval, currency: Currency = "USD") {
+  const planId = await ensurePlanId(plan, interval, currency);
   const sub = await rzp<Subscription>("/subscriptions", {
     method: "POST",
     body: JSON.stringify({
       plan_id: planId,
       total_count: interval === "annual" ? 10 : 120,
       customer_notify: 1,
-      notes: { userId, plan, interval, email },
+      notes: { userId, plan, interval, currency, email },
     }),
   });
   return { subscriptionId: sub.id, keyId: auth().id };
@@ -160,7 +158,7 @@ export async function applySubscription(sub: Subscription) {
           `<p style="color:#475569">Your ${plan} plan is active. Scheduled scans now run ${plan === "agency" ? "daily" : "weekly"} across all six engines.</p>${button(`${SITE_URL}/dashboard`, "Go to dashboard")}`,
         ),
       });
-      void notifyAdmin("New paid subscription", `<p>${user.email} → ${plan} (${sub.notes?.interval ?? "monthly"})</p>`);
+      void notifyAdmin("New paid subscription", `<p>${user.email} → ${plan} (${sub.notes?.interval ?? "monthly"}, ${sub.notes?.currency ?? "USD"})</p>`);
     }
   } else if (["cancelled", "completed", "expired", "halted"].includes(sub.status)) {
     if (user.subscriptionId && user.subscriptionId !== sub.id) return user; // stale event for an old subscription

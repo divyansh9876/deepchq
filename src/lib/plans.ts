@@ -42,19 +42,39 @@ export const PLAN_LIMITS: Record<PlanId, PlanLimits> = {
   },
 };
 
+export type Currency = "USD" | "INR";
+type PaidPlanId = Exclude<PlanId, "free">;
+type Price = { monthly: number; annualPerMonth: number };
+
 /**
  * USD prices in cents. Annual is billed yearly at the discounted monthly rate.
- * Razorpay charges whatever its plan objects say, so changing these numbers also
- * means creating matching Razorpay plans and updating the RAZORPAY_PLAN_* env vars.
+ * Razorpay plans are created automatically per plan, interval, currency and amount, so changing a
+ * number here creates a new Razorpay plan on the next checkout; existing subscribers keep their price.
  */
-export const PLAN_PRICES: Record<Exclude<PlanId, "free">, { monthly: number; annualPerMonth: number }> = {
-  growth: { monthly: 1900, annualPerMonth: 1500 },
-  agency: { monthly: 9900, annualPerMonth: 7900 },
+export const PLAN_PRICES: Record<PaidPlanId, Price> = {
+  growth: { monthly: 900, annualPerMonth: 700 },
+  agency: { monthly: 4900, annualPerMonth: 3900 },
 };
 
-/** Smallest annual saving across paid plans, rounded down, so "save N%" is true for every plan. */
+/** India prices in paise, charged in rupees (UPI, Indian cards, netbanking). */
+export const PLAN_PRICES_INR: Record<PaidPlanId, Price> = {
+  growth: { monthly: 49900, annualPerMonth: 39900 },
+  agency: { monthly: 249900, annualPerMonth: 199900 },
+};
+
+export function planPrice(plan: PaidPlanId, currency: Currency): Price {
+  return currency === "INR" ? PLAN_PRICES_INR[plan] : PLAN_PRICES[plan];
+}
+
+/** "$9", "₹499", "₹2,499" from cents or paise. */
+export function formatPrice(minor: number, currency: Currency) {
+  const whole = Math.round(minor / 100);
+  return currency === "INR" ? `₹${whole.toLocaleString("en-IN")}` : `$${whole.toLocaleString("en-US")}`;
+}
+
+/** Smallest annual saving across paid plans and currencies, rounded down, so "save N%" is always true. */
 export const ANNUAL_SAVING_PCT = Math.min(
-  ...Object.values(PLAN_PRICES).map((p) => Math.floor((1 - p.annualPerMonth / p.monthly) * 100)),
+  ...[...Object.values(PLAN_PRICES), ...Object.values(PLAN_PRICES_INR)].map((p) => Math.floor((1 - p.annualPerMonth / p.monthly) * 100)),
 );
 
 export const TRIAL_DAYS = 14;
