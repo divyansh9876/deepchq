@@ -3,6 +3,7 @@ import { billingCurrency, razorpayMode } from "@/lib/billing/razorpay";
 import { db } from "@/lib/db/client";
 import { storageStatus } from "@/lib/db/sync";
 import { flags, SITE_URL } from "@/lib/env";
+import { TRACKING_ENV, trackingConfig } from "@/lib/tracking";
 
 type Item = { ok: boolean | "warn"; label: string; detail: string };
 
@@ -18,6 +19,16 @@ export function SetupChecklist() {
     ["Claude", flags.anthropic()],
   ] as const;
   const liveEngines = engines.filter(([, on]) => on).map(([n]) => n);
+
+  const ads = trackingConfig();
+  const hasAdsTag = ads.googleTagIds.some((t) => t.startsWith("AW-"));
+  const missingConversions = (Object.keys(TRACKING_ENV.conversions) as (keyof typeof TRACKING_ENV.conversions)[]).filter((k) => !ads.googleAds[k]);
+  const adsParts = [
+    ads.metaPixelId ? "Meta Pixel on (page views, audits, sign-ups, contacts, purchases)." : `Meta Pixel off: add ${TRACKING_ENV.pixel}.`,
+    ads.googleTagIds.length ? `Google tag on (${ads.googleTagIds.join(", ")}).` : `Google Ads off: add ${TRACKING_ENV.tag} (AW-…).`,
+    hasAdsTag && missingConversions.length ? `No Google Ads conversion target for: ${missingConversions.join(", ")} (${missingConversions.map((k) => TRACKING_ENV.conversions[k]).join(", ")}).` : "",
+    ads.metaPixelId || ads.googleTagIds.length ? "Tags load only for visitors who accept the cookie notice." : "",
+  ];
 
   const items: Item[] = [
     {
@@ -57,6 +68,11 @@ export function SetupChecklist() {
       detail: liveEngines.length
         ? `Live: ${liveEngines.join(", ")}.${liveEngines.length < engines.length ? ` Estimated: ${engines.filter(([, on]) => !on).map(([n]) => n).join(", ")}.` : ""}`
         : "None. Scans show labelled estimates until you add OPENAI_API_KEY, PERPLEXITY_API_KEY, GEMINI_API_KEY or ANTHROPIC_API_KEY.",
+    },
+    {
+      ok: ads.metaPixelId && hasAdsTag && !missingConversions.length ? true : ads.metaPixelId || ads.googleTagIds.length ? "warn" : false,
+      label: "Ad conversion tracking",
+      detail: adsParts.filter(Boolean).join(" "),
     },
   ];
   const done = items.filter((i) => i.ok === true).length;

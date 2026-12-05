@@ -4,6 +4,7 @@ import { BRAND_DESCRIPTION, BRAND_NAME, BRAND_TAGLINE } from "@/lib/brand";
 import { SITE_URL } from "@/lib/env";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PointerFx } from "@/components/ui/fx";
+import { Tracking } from "@/components/Tracking";
 import { organizationLd, websiteLd } from "@/lib/seo";
 import "./globals.css";
 
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <JsonLd data={[organizationLd, websiteLd]} />
         <PointerFx />
         {children}
+        <Tracking />
       </body>
     </html>
   );

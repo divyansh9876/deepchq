@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { track } from "@/lib/track";
 
 export function ShareReport({ url, domain, score }: { url: string; domain: string; score: number }) {
   const [copied, setCopied] = useState(false);
@@ -35,6 +36,7 @@ export function EmailReport({ id }: { id: string }) {
         e.preventDefault();
         setState("busy");
         const res = await fetch("/api/public/audit", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, email }) });
+        if (res.ok) track("report_email");
         setState(res.ok ? "done" : "error");
       }}
     >

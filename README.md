@@ -58,6 +58,22 @@ If the restore at boot fails, `/api/health` returns 503 and nothing is written, 
 
 Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` from a Google Cloud OAuth client (type **Web application**) whose **Authorized redirect URIs** include `https://www.deepchq.com/api/auth/google/callback`. The login and signup pages then show **Continue with Google**. A new Google user gets an account automatically, and an existing account with the same verified email is logged straight in.
 
+### Ad conversion tracking (Meta Pixel, Google Ads)
+
+Optional. Set `META_PIXEL_ID` and/or `GOOGLE_TAG_ID` (`AW-…`, `G-…`, comma-separated), plus a Google Ads conversion target per action: `GOOGLE_ADS_CONVERSION_AUDIT`, `_SIGNUP`, `_PURCHASE` and `_CONTACT` (the `send_to` value, `AW-123/abc`). They are read at runtime, so a restart is enough.
+
+When any ID is set, visitors see a small cookie notice, and the tags load only after **Accept** (never with Global Privacy Control). Events sent:
+
+| Action | Meta | Google |
+|---|---|---|
+| Free audit run | `Lead` | `generate_lead` + audit conversion |
+| Account created (email or Google) | `CompleteRegistration` | `sign_up` + signup conversion |
+| Paid plan started | `Subscribe` (value, USD) | `purchase` + purchase conversion (value, payment id) |
+| Contact form sent | `Contact` | `generate_lead` + contact conversion |
+| Audit report emailed | `ReportEmail` (custom) | `report_email` |
+
+No emails, names or form contents are sent, Meta's automatic form/button tracking is off, and admin and password-reset pages never load the tags. The `/admin` setup checklist shows what's configured.
+
 ### Admin panel
 
 `/admin` shows sign-ups, plans, trials and paid subscriptions, brands, scans and free audits over time, plus every user with their usage. Only signed-in users whose email is in `ADMIN_EMAILS` (comma-separated; falls back to `ADMIN_EMAIL`) can open it; everyone else gets a 404.

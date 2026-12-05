@@ -31,6 +31,19 @@ services:
       # Comma-separated emails that can open /admin (falls back to ADMIN_EMAIL)
       - key: ADMIN_EMAILS
         sync: false
+      # Ad conversion tracking (optional). Tags load only after a visitor accepts cookies. See README.
+      - key: META_PIXEL_ID
+        sync: false
+      - key: GOOGLE_TAG_ID
+        sync: false
+      - key: GOOGLE_ADS_CONVERSION_AUDIT
+        sync: false
+      - key: GOOGLE_ADS_CONVERSION_SIGNUP
+        sync: false
+      - key: GOOGLE_ADS_CONVERSION_PURCHASE
+        sync: false
+      - key: GOOGLE_ADS_CONVERSION_CONTACT
+        sync: false
       - key: NEXT_PUBLIC_SITE_URL
         value: https://www.deepchq.com
       - key: SESSION_SECRET

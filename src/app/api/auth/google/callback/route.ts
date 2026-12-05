@@ -8,6 +8,7 @@ import { db } from "@/lib/db/client";
 import { SITE_URL } from "@/lib/env";
 import { newId } from "@/lib/id";
 import { TRIAL_DAYS } from "@/lib/plans";
+import { EVENT_COOKIE } from "@/lib/track";
 
 export const dynamic = "force-dynamic";
 
@@ -62,5 +63,7 @@ export async function GET(req: NextRequest) {
   const res = NextResponse.redirect(`${SITE_URL}${dest}`);
   res.cookies.set(OAUTH_COOKIE, "", { path: OAUTH_COOKIE_PATH, maxAge: 0 });
   setSessionCookie(res, user.id);
+  // Readable by the page so the ad tags (if the visitor allowed them) can count the sign-up.
+  if (created) res.cookies.set(EVENT_COOKIE, "signup:google", { path: "/", maxAge: 600, sameSite: "lax", secure: SITE_URL.startsWith("https://") });
   return res;
 }

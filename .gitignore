@@ -6,3 +6,6 @@ data/
 .DS_Store
 *.tsbuildinfo
 
+
+# Private marketing playbook (repo is public)
+marketing/

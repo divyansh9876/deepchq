@@ -7,6 +7,7 @@ import { useMe } from "@/components/app/AppShell";
 import { useApi, useToast } from "@/components/app/ui";
 import { PLANS } from "@/lib/marketing";
 import { ANNUAL_SAVING_PCT, PLAN_PRICES, formatUsd } from "@/lib/plans";
+import { track } from "@/lib/track";
 
 type RzpOptions = Record<string, unknown> & { handler: (r: Record<string, string>) => void };
 declare global {
@@ -63,6 +64,8 @@ function Settings() {
       handler: async (r) => {
         const ok = await api("/api/billing/verify", { method: "POST", json: r });
         if (ok) {
+          const price = PLAN_PRICES[plan];
+          track("purchase", { plan, id: r.razorpay_payment_id, value: (annual ? price.annualPerMonth * 12 : price.monthly) / 100 });
           toast("Payment received. Welcome aboard!");
           await reload();
         }
