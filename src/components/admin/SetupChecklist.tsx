@@ -1,5 +1,5 @@
 import { sessionSecretSource } from "@/lib/auth/secret";
-import { billingCurrency, razorpayMode } from "@/lib/billing/razorpay";
+import { razorpayMode } from "@/lib/billing/razorpay";
 import { db } from "@/lib/db/client";
 import { storageStatus } from "@/lib/db/sync";
 import { flags, SITE_URL } from "@/lib/env";
@@ -53,7 +53,7 @@ export function SetupChecklist() {
       label: `Payments (Razorpay${mode ? `, ${mode} mode` : ""})`,
       detail: !flags.billing()
         ? "Add RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET on Render."
-        : `Checkout is on in ${billingCurrency()}. ${plans ? `${plans} subscription plan${plans === 1 ? "" : "s"} created.` : "Plans are created automatically on the first checkout."}${
+        : `Checkout is on: rupees for India (needs nothing extra), US dollars elsewhere (needs International payments on in Razorpay). ${plans ? `${plans} subscription plan${plans === 1 ? "" : "s"} created.` : "Plans are created automatically on the first checkout."}${
             mode === "test" ? " Test keys: no real money is charged." : ""
           } Webhook: ${process.env.RAZORPAY_WEBHOOK_SECRET ? `add ${SITE_URL}/api/billing/webhook in Razorpay with the same secret, for subscription.* events.` : "add RAZORPAY_WEBHOOK_SECRET on Render."}`,
     },

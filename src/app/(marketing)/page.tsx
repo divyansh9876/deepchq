@@ -14,6 +14,7 @@ import { GUIDES } from "@/content/guides";
 import { ENGINE_PAGES } from "@/content/landing";
 import { AI_ENGINES, BRAND_DESCRIPTION, BRAND_NAME } from "@/lib/brand";
 import { PLAN_PRICES } from "@/lib/plans";
+import { PlanPrice } from "@/components/marketing/PlanPrice";
 import { ORG_ID, absolute, faqLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -285,7 +286,7 @@ export default function HomePage() {
               {p.featured && <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-brand-700">Most popular</p>}
               <h3 className="text-lg font-semibold text-slate-900">{p.name}</h3>
               <p className="mt-3 text-3xl font-bold text-slate-900">
-                {p.price}
+                <PlanPrice plan={p.id} />
                 <span className="text-base font-normal text-slate-500">{p.period}</span>
               </p>
               <p className="mt-2 text-sm text-slate-600">{p.blurb}</p>
